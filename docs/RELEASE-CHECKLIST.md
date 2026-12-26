@@ -1,0 +1,61 @@
+# Release checklist
+
+Legend: [x] done and evidenced, [ ] not done. Nothing is ticked without a result behind it.
+
+## Code health
+
+- [x] `bun run check` (lint then typecheck): 0 warnings, 0 errors
+- [x] `bun run test`: 7 files, 104 tests pass
+- [x] `bunx vite build`: succeeds (large-chunk warning, see limitations)
+- [x] Clean checkout: copied without `node_modules`, `.env` or build output, then `bun install --frozen-lockfile`, `bun run check`, tests, build and CLI all passed
+- [x] `.gitignore` present (it was missing); `.env` and recovery files ignored
+- [x] No secrets in the production bundle (RPC token searched for and absent)
+- [x] Environment variable handling: the app reads none (`import.meta.env` is not used for configuration)
+- [ ] Dependency advisories: 39 reported, all transitive via the template's Circle and wallet SDKs (see SECURITY-AUDIT R-5). Not resolved
+
+## Functional QA
+
+- [x] Browser suite: 82 of 82 checks pass in headless Chromium (`docs/qa/QA-REPORT.md`). Two checks depend on the public RPC and failed intermittently in earlier runs; see the report
+- [x] Fresh browser profile used for the suite
+- [x] Dark and light themes, 375, 768 and 1440 px, all 8 views: no horizontal overflow
+- [x] CLI: every command, success and failure exit codes (`docs/qa/cli-results.txt`)
+- [ ] Manual click-through on a real phone and in Safari and Firefox
+- [ ] Keyboard-only and screen-reader pass
+- [ ] Browser file-picker import and export
+
+## ERC-8183 and testnet
+
+- [x] Eight known differences reproduced and documented (`docs/qa/CONFORMANCE-REPORT.md`)
+- [x] Live reads: chain ID, RPC, proxy and implementation bytecode, ABI selectors, jobs and events (`docs/qa/TESTNET-VERIFICATION.md`)
+- [x] Lifecycle, refund, unauthorized and duplicate paths executed on a local fork (not on testnet)
+- [ ] Real lifecycle transactions on Arc Testnet: **BLOCKED**, needs your explicit approval and a funded test wallet
+- [ ] Non-zero budget payouts and fees verified: **BLOCKED**, same reason
+- [ ] Hooks verified
+- [x] Model profile for the Arc reference implementation agrees with the real contract on all 9 fork comparisons (`docs/qa/fork-results-reference-profile.json`)
+
+## Security
+
+- [x] Threat model and adversarial tests written and passing (`docs/qa/SECURITY-AUDIT.md`)
+- [x] 9 issues fixed (S-1 to S-9)
+- [x] Optional wallet signatures and comparison of a bundle with an inspected job added (R-1, R-2 partly mitigated)
+- [ ] Open: unsigned bundles remain forgeable; signing was not tested with a real wallet; the comparison is manual. Must stay documented
+- [ ] Independent external audit: not done and not claimed
+
+## Documentation
+
+- [x] README updated
+- [x] `docs/IMPLEMENTATION-NOTES.md` updated
+- [x] `docs/KNOWN-LIMITATIONS.md`, `docs/DEPLOYMENT.md`
+- [x] In-app Docs list the eight differences and the limits
+- [x] `docs/DEMO-SCRIPT.md` for presenting to the team
+
+## Deployment
+
+- [ ] Public testnet deployment: **BLOCKED**, no hosting account connected in this session
+- [ ] Deployed URL verified independently with `scripts/qa/e2e.mjs`
+- URL: (none yet)
+- Verified on: (not yet)
+
+## Decision
+
+The code is ready for a public **read-only testnet demo** once a host is connected. It is not ready to be described as verified end to end on testnet, because live transactions were not run.

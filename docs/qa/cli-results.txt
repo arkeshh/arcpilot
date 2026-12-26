@@ -1,0 +1,107 @@
+$ arcpilot list-templates
+api-research-report	API Research Report
+structured-json	Structured JSON Deliverable
+file-submission	File Submission Verification
+data-processing	Data Processing Task
+document-validation	Document Validation
+[exit 0]
+
+$ arcpilot validate-config /nonexistent.json
+arcpilot: ENOENT: no such file or directory, open '/nonexistent.json'
+[exit 1]
+
+$ arcpilot validate-config empty.json
+  rules: An evaluator needs at least one rule
+[exit 1]
+
+$ arcpilot validate-config cfg.json
+valid: API Research Report (7 rules)
+[exit 0]
+
+$ arcpilot evaluate --config cfg.json --deliverable good.json --submitted-at 1800000000 --evaluated-at 1800000100 --job-expiry 1800172800 --evidence ev.json
+verdict: complete
+All 7 deterministic checks passed.
+  [PASS] r_json Deliverable is valid JSON: Format checks passed.
+  [PASS] r_fields Required fields: title, summary, sources: All required fields are present and non-empty.
+  [PASS] r_sources At least three sources: sources has 3 items (minimum 3).
+  [PASS] r_placeholder Title is not a placeholder: title satisfies "not_equals".
+[exit 0]
+
+$ arcpilot evaluate --config cfg.json --deliverable bad.json --submitted-at 1800000000 --evaluated-at 1800000100 --job-expiry 1800172800
+verdict: reject
+2 of 7 checks did not pass: Required fields: title, summary, sources, At least three sources.
+  [PASS] r_json Deliverable is valid JSON: Format checks passed.
+  [FAIL] r_fields Required fields: title, summary, sources: Missing or empty required fields: summary, sources.
+  [FAIL] r_sources At least three sources: sources is missing or not an array.
+  [PASS] r_placeholder Title is not a placeholder: title satisfies "not_equals".
+[exit 1]
+
+$ arcpilot verify-evidence ev.json
+integrity: OK (stored e816097974053164d088627f0d5564a9c494ba896eaf7db94406d634faa0e470, recomputed e816097974053164d088627f0d5564a9c494ba896eaf7db94406d634faa0e470)
+Note: integrity is not authenticity, and neither proves the deliverable is correct.
+[exit 0]
+
+$ arcpilot verify-evidence ev.json
+integrity: FAILED (stored e816097974053164d088627f0d5564a9c494ba896eaf7db94406d634faa0e470, recomputed 51a0538db12a0c5344464058e997ac1492b53946eabdca3270cb158cf75c1fdd)
+Note: integrity is not authenticity, and neither proves the deliverable is correct.
+[exit 1]
+
+$ arcpilot verify-evidence junk.json
+  schema: schemaVersion: Invalid input: expected string, received undefined
+  schema: arcpilotVersion: Invalid input: expected string, received undefined
+  schema: runId: Invalid input: expected string, received undefined
+  schema: source: Invalid option: expected one of "simulation"|"cli"|"manual"
+  schema: jobId: Invalid input: expected string, received undefined
+  schema: chainId: Invalid input: expected number, received undefined
+[exit 1]
+
+$ arcpilot run-suite --template api-research-report --out base.json --junit j.xml
+[PASS] 01 Valid submission
+[PASS] 02 Missing required field
+[PASS] 03 Missing sources
+[PASS] 04 Malformed JSON
+[PASS] 05 Incorrect SHA-256 hash
+[PASS] 06 Late submission
+[exit 0]
+
+$ arcpilot run-suite --template api-research-report --baseline base.json
+[PASS] 01 Valid submission
+[PASS] 02 Missing required field
+[PASS] 03 Missing sources
+[exit 0]
+
+$ arcpilot unknown-command
+ArcPilot CLI
+  list-templates
+  validate-config <file>
+  evaluate --config <file>|--template <id> --deliverable <file> [--declared-hash <hex>|auto|none]
+           [--submitted-at <unix>] [--evaluated-at <unix>] [--job-expiry <unix>] [--metadata <file>]
+           [--job-id <id>] [--evidence <out.json>]
+[exit 2]
+
+$ arcpilot evaluate --template api-research-report
+arcpilot: provide --deliverable <file>
+[exit 2]
+
+$ arcpilot run-suite --config weak.json --baseline base.json   (evaluator without the hash rule)
+[FAIL] 05 Incorrect SHA-256 hash: Expected outcome "reject" but got "complete". Expected final state Rejected but got Completed. Expected failed rules [r_hash] but got [].
+11/12 passed in 23 ms
+vs baseline: 1 regression(s), 0 fixed, 0 new
+  regression: s05
+[exit 1]
+
+$ arcpilot validate-config notjson.txt
+arcpilot: JSON Parse error: Unexpected identifier "hello"
+[exit 1]
+$ arcpilot verify-evidence unsigned.json
+integrity: OK (stored 5551602846223bd744681c49cd12c1613af18cbef5a9465164663f50865bb5a0, recomputed 5551602846223bd744681c49cd12c1613af18cbef5a94651646
+signature: none (unsigned)
+[exit 0]
+$ arcpilot verify-evidence signed.json
+integrity: OK (stored 5551602846223bd744681c49cd12c1613af18cbef5a9465164663f50865bb5a0, recomputed 5551602846223bd744681c49cd12c1613af18cbef5a94651646
+signature: VALID, signer 0x0A127876E3981Ea44355283702aBa71c547FFeea
+[exit 0]
+$ arcpilot verify-evidence badsig.json
+integrity: OK (stored 5551602846223bd744681c49cd12c1613af18cbef5a9465164663f50865bb5a0, recomputed 5551602846223bd744681c49cd12c1613af18cbef5a94651646
+signature: INVALID (The signature recovers to 0x0A127876E3981Ea44355283702aBa71c547FFeea, not the stated signer.)
+[exit 1]

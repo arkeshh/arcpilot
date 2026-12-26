@@ -1,0 +1,40 @@
+# Example workflow: run an ArcPilot evaluator suite in CI.
+# Copy to .github/workflows/arcpilot.yml in your repository.
+name: arcpilot
+on:
+  push:
+  pull_request:
+
+jobs:
+  evaluator-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+
+      # Fails when the configuration is malformed.
+      - run: bun run cli validate-config evaluators/my-evaluator.json
+
+      # Fails when any test fails, or when a test that passed in the committed baseline now fails.
+      - run: >
+          bun run cli run-suite
+          --config evaluators/my-evaluator.json
+          --builtin
+          --tests evaluators/my-tests.json
+          --baseline evaluators/baseline-run.json
+          --junit arcpilot-junit.xml
+          --markdown arcpilot-report.md
+          --out arcpilot-run.json
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: arcpilot-results
+          path: |
+            arcpilot-junit.xml
+            arcpilot-report.md
+            arcpilot-run.json
+
+      # Optional: verify an evidence bundle produced by a previous step.
+      # - run: bun run cli verify-evidence evidence/latest.json

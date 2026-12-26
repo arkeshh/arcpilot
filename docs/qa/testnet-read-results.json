@@ -1,0 +1,62 @@
+{
+  "generatedAt": "2026-12-25T20:03:02.148Z",
+  "rpc": "https://rpc.testnet.arc.io",
+  "proxy": "0x0747EEf0706327138c69792bF28Cd525089e4583",
+  "implementation": "0xa316fd02827242d537f84730f8a37d0ba5fd351a",
+  "checks": [
+    {
+      "id": "T1",
+      "title": "Chain ID",
+      "status": "PASS",
+      "evidence": "eth_chainId = 5042002, registry expects 5042002 (Arc Testnet), RPC https://rpc.testnet.arc.io"
+    },
+    {
+      "id": "T2",
+      "title": "RPC reachable",
+      "status": "PASS",
+      "evidence": "head block 79239531"
+    },
+    {
+      "id": "T3",
+      "title": "Proxy has bytecode",
+      "status": "PASS",
+      "evidence": "212 bytes, codehash 0x6fbb70f32c57790a7bc472b3fd6adb3bc22e911239f1a86f77898e69f62d5d13"
+    },
+    {
+      "id": "T4",
+      "title": "EIP-1967 implementation has bytecode",
+      "status": "PASS",
+      "evidence": "implementation 0xa316fd02827242d537f84730f8a37d0ba5fd351a, 21560 bytes, codehash 0x7054f89cadf92af85003313db92e9b29ef670ee2c7a20b5295cdddf66ecaa4b3"
+    },
+    {
+      "id": "T5",
+      "title": "Implementation verified on explorer",
+      "status": "PASS",
+      "evidence": "name AgenticCommerce, compiler v0.8.28+commit.7893614a, verified true"
+    },
+    {
+      "id": "T6",
+      "title": "ABI: expected selectors present in implementation bytecode",
+      "status": "PASS",
+      "evidence": "11 selectors found"
+    },
+    {
+      "id": "T7",
+      "title": "ABI: draft-only signatures are absent",
+      "status": "PASS",
+      "evidence": "fund(uint256,uint256,bytes), setProvider(uint256,address,bytes) not found"
+    },
+    {
+      "id": "T8",
+      "title": "jobCounter readable",
+      "status": "PASS",
+      "evidence": "jobCounter = 196940"
+    },
+    {
+      "id": "T9",
+      "title": "Recent jobs decode and states match events",
+      "status": "PASS",
+      "evidence": "12 jobs with full event history in range, 0 inconsistent; states seen {\"Completed\":12}"
+    }
+  ]
+}

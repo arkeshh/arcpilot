@@ -114,3 +114,22 @@ The final run had 16 browser console errors, all HTTP 429 responses from the pub
 ## Not covered by the new work
 
 Wallet signing was not exercised in a browser with a real wallet extension (none available in the test environment). It is covered by unit tests with a throwaway key, and the browser run checks that the button is disabled when no wallet is connected.
+
+
+## Update 2026-12-27: interface redesign
+
+The interface was redesigned (see `docs/INTERFACE-NOTES.md`) and the browser suite was updated to the new page names and controls, then re-run against a production build: **91 of 91 checks pass** (35 functional, 54 layout, mobile menu, console).
+
+Added or changed checks: Overview cards and health, sidebar reaches nine pages, command palette (Ctrl+K, search, Enter, Escape), Settings (rename, backup download, cancelled and confirmed deletion), sidebar collapse and persistence, documentation search, the conformance matrix filter, and layout for the new Settings page. The deletion confirmations now use an in-app dialog instead of the browser's.
+
+Defects found by the new run and fixed: a run-history comparison panel that scrolled sideways on phones (long rule and test names), a section header whose buttons did not wrap on phones, and an unreliable assertion in the sidebar test (the width animates). The console count is again dominated by HTTP 429 responses from the public RPC.
+
+Unit and view tests: 116 pass (8 files).
+
+## Update 2026-12-27 (second): loophole fixes
+
+Added: implementation and ABI detection in the Contract Inspector, an upgrade check on the conformance matrix, a one-click "fetch the job this bundle names" in the Evidence Vault, and an optional custom Arc Testnet RPC in Settings. New browser checks: F34 (the matrix upgrade check reads the proxy and reports it unchanged), F35 (a plain-http custom RPC cannot be saved), and the Contract Inspector check now also expects the "Verified implementation" badge. The first run of these found one defect (the new matrix banner scrolled sideways on phones because of a 42-character address); it was fixed and the full suite re-run: **93 of 93 pass**. Unit and view tests: 122 pass (9 files). Fee-split checks on a fork: 18 of 18 (`docs/qa/fork-fees-results.json`), with the stand-in-token caveat in `docs/qa/CONFORMANCE-REPORT.md`.
+
+## Update 2026-12-27 (third): adversarial corpus, plain English, MCP server
+
+New: 33 adversarial scenarios (`src/engine/adversarial.ts`), a plain-English rule list in the Evaluator Studio (`src/engine/describe.ts`) and a read-only MCP server (`mcp/arcpilot-mcp.ts`). Running the adversarial corpus against the real evaluator found two wrong guesses of mine, not engine bugs: a declared hash with surrounding whitespace is trimmed and accepted (documented, X12), and a whitespace-only summary is already treated as missing (X44). The MCP server was tested at the protocol level by spawning it and exchanging JSON-RPC (initialize, tool list, evaluate with a tampered-evidence check, bad-input errors); it has not been tried with a real MCP client. Unit and view tests: 133 pass (12 files). Browser suite: **95 of 95 pass** (new: F36 runs all 33 adversarial scenarios, F37 checks the plain-English list).

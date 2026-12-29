@@ -37,7 +37,29 @@ export interface InspectionRecord {
   evaluator: string
 }
 
+export interface Settings {
+  workspaceName: string
+  sidebarCollapsed: boolean
+  /** Blocks scanned for events when a job is inspected. */
+  eventLookback: number
+  /** Optional https URL used instead of the registry RPC for Arc Testnet. Empty means use the registry default. */
+  arcTestnetRpc: string
+}
+
+export const DEFAULT_SETTINGS: Settings = { workspaceName: 'Local workspace', sidebarCollapsed: false, eventLookback: 50_000, arcTestnetRpc: '' }
+
+/** Accepts https URLs, and http only for localhost, so a custom RPC cannot silently downgrade to plain text over the network. */
+export function isAcceptableRpcUrl(v: string): boolean {
+  try {
+    const u = new URL(v)
+    return u.protocol === 'https:' || (u.protocol === 'http:' && (u.hostname === 'localhost' || u.hostname === '127.0.0.1'))
+  } catch {
+    return false
+  }
+}
+
 export interface AppState {
+  settings: Settings
   theme: 'dark' | 'light'
   configs: EvaluatorConfig[]
   versions: Record<string, ConfigVersionRecord[]>
@@ -54,6 +76,7 @@ function seed(): AppState {
   const now = new Date().toISOString()
   const cfg = { ...getTemplate('api-research-report')!.build(now), id: SAMPLE_CONFIG_ID, name: 'API Research Report (sample)' }
   return {
+    settings: { ...DEFAULT_SETTINGS },
     theme: 'dark',
     configs: [cfg],
     versions: { [cfg.id]: [{ version: 1, savedAt: now, hash: '', config: cfg }] },
@@ -77,7 +100,14 @@ export function sanitize(raw: unknown): AppState | null {
   const configs = raw.configs.filter((c): c is EvaluatorConfig => isObj(c) && typeof c.id === 'string' && typeof c.name === 'string' && typeof c.version === 'number' && isArr(c.rules))
   if (configs.length === 0) return null
   const activeId = typeof raw.activeConfigId === 'string' && configs.some((c) => c.id === raw.activeConfigId) ? raw.activeConfigId : configs[0].id
+  const rs = isObj(raw.settings) ? raw.settings : {}
   return {
+    settings: {
+      workspaceName: typeof rs.workspaceName === 'string' && rs.workspaceName.trim() ? rs.workspaceName.trim().slice(0, 60) : DEFAULT_SETTINGS.workspaceName,
+      sidebarCollapsed: rs.sidebarCollapsed === true,
+      eventLookback: typeof rs.eventLookback === 'number' && rs.eventLookback >= 1000 && rs.eventLookback <= 5_000_000 ? Math.floor(rs.eventLookback) : DEFAULT_SETTINGS.eventLookback,
+      arcTestnetRpc: typeof rs.arcTestnetRpc === 'string' && rs.arcTestnetRpc.length <= 300 && isAcceptableRpcUrl(rs.arcTestnetRpc) ? rs.arcTestnetRpc : '',
+    },
     theme: raw.theme === 'light' ? 'light' : 'dark',
     configs,
     versions: isObj(raw.versions) ? (raw.versions as AppState['versions']) : base.versions,
@@ -205,7 +235,30 @@ export const actions = {
   addInspection(rec: Omit<InspectionRecord, 'id' | 'at'>) {
     commit({ ...state, inspections: cap([{ ...rec, id: newId('insp'), at: new Date().toISOString() }, ...state.inspections], 30) })
   },
+  setSettings(patch: Partial<Settings>) {
+    commit({ ...state, settings: sanitizeSettings({ ...state.settings, ...patch }) })
+  },
+  /** Replaces the whole workspace with a validated backup. Returns false (and changes nothing) when the backup is not valid. */
+  importWorkspace(raw: unknown): boolean {
+    const next = sanitize(raw)
+    if (!next) return false
+    commit(next)
+    return true
+  },
+  clearEvidence() {
+    commit({ ...state, evidence: [] })
+  },
+  clearInspections() {
+    commit({ ...state, inspections: [] })
+  },
+  clearCustomTests() {
+    commit({ ...state, customTests: [], customConformance: [] })
+  },
   resetAll() {
     commit(seed())
   },
+}
+
+function sanitizeSettings(s: Settings): Settings {
+  return sanitize({ ...seed(), settings: s })?.settings ?? { ...DEFAULT_SETTINGS }
 }

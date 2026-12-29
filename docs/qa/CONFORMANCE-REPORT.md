@@ -71,3 +71,12 @@ The recommendation above ("a reference-implementation profile for the model") is
 - **Unit tests** in `src/engine/__tests__/reference-profile.test.ts` restate the fork observations (client `setBudget` reverts, zero-budget `fund` succeeds, `submit` from Open with a zero budget succeeds, `complete`/`submit` after expiry succeed, `fund` after expiry reverts, `expectedBudget` is ignored) so the model cannot drift from them unnoticed.
 - Three new conformance cases were added: submit from Open with a zero budget, fund after expiry, and client-only `setBudget`. The conformance matrix has 210 cases under both profiles.
 - Not modelled: the 5-minute minimum expiry in `createJob`, hook whitelisting, hook payload encoding, fees. The Simulation Lab still uses the draft model.
+
+
+## Update 2026-12-27: fee split on a fork, implementation drift
+
+**Fees.** Both fees are 0 on the live deployment, so a fee split cannot be seen live. `bun run qa:fees` runs the reference bytecode on a local fork, impersonates the admin, sets a 2% platform fee and a 1% evaluator fee, and runs funded jobs. Result: 18 of 18 checks pass (`docs/qa/fork-fees-results.json`). Treasury, evaluator and provider payouts for a 1,000,000-unit budget were exactly 20,000, 10,000 and 970,000; `PaymentReleased` and `EvaluatorFeePaid` were emitted; budgets of 1, 99, 100, 101 and 12,345 all paid out sums equal to the budget (no dust lost or created); a funded `reject` and an expiry refund returned the full budget with no fee.
+
+**Limit that matters.** anvil cannot execute Arc's native-USDC token (a transfer through it reverts on a plain fork). The script installs a standard 6-decimal ERC-20 (`contracts/test/MockUSDC.sol`, never deployed) at a synthetic address and points the fork's `paymentToken` slot at it. This verifies the escrow's fee arithmetic and settlement code, not Arc's USDC token behaviour, and not the live deployment.
+
+**Implementation drift.** The proxy is upgradeable. The Contract Inspector reads the ERC-1967 slot and the running code and reports whether the implementation is `0xa316fd02827242d537f84730f8a37d0ba5fd351a` (the one these rows were checked against), and which `fund` ABI it exposes. The Conformance Center matrix has a read-only "Check for upgrade now" button.

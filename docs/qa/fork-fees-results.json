@@ -1,0 +1,138 @@
+{
+  "fork": "http://127.0.0.1:8545",
+  "contract": "0x0747EEf0706327138c69792bF28Cd525089e4583",
+  "fees": {
+    "platformBP": "200",
+    "evaluatorBP": "100"
+  },
+  "passed": 18,
+  "total": 18,
+  "results": [
+    {
+      "id": "F00",
+      "title": "the escrow now pays in the stand-in token",
+      "pass": true,
+      "expected": "0x000000000000000000000000000000000000fee5",
+      "observed": "0x000000000000000000000000000000000000fee5"
+    },
+    {
+      "id": "F0",
+      "title": "platform and evaluator fees are set on the fork",
+      "pass": true,
+      "expected": "200/100",
+      "observed": "200/100"
+    },
+    {
+      "id": "F1",
+      "title": "complete succeeds with fees on",
+      "pass": true,
+      "expected": "true",
+      "observed": "true"
+    },
+    {
+      "id": "F2",
+      "title": "treasury receives the platform fee",
+      "pass": true,
+      "expected": "20000",
+      "observed": "20000"
+    },
+    {
+      "id": "F3",
+      "title": "evaluator receives the evaluator fee",
+      "pass": true,
+      "expected": "10000",
+      "observed": "10000"
+    },
+    {
+      "id": "F4",
+      "title": "provider receives the budget minus both fees",
+      "pass": true,
+      "expected": "970000",
+      "observed": "970000"
+    },
+    {
+      "id": "F5",
+      "title": "escrow is empty again",
+      "pass": true,
+      "expected": "0",
+      "observed": "0"
+    },
+    {
+      "id": "F6",
+      "title": "events include PaymentReleased and EvaluatorFeePaid",
+      "pass": true,
+      "expected": "true",
+      "observed": "true"
+    },
+    {
+      "id": "R1",
+      "title": "budget 1: provider + treasury + evaluator payouts equal the budget",
+      "pass": true,
+      "expected": "1",
+      "observed": "1"
+    },
+    {
+      "id": "R99",
+      "title": "budget 99: provider + treasury + evaluator payouts equal the budget",
+      "pass": true,
+      "expected": "99",
+      "observed": "99"
+    },
+    {
+      "id": "R100",
+      "title": "budget 100: provider + treasury + evaluator payouts equal the budget",
+      "pass": true,
+      "expected": "100",
+      "observed": "100"
+    },
+    {
+      "id": "R101",
+      "title": "budget 101: provider + treasury + evaluator payouts equal the budget",
+      "pass": true,
+      "expected": "101",
+      "observed": "101"
+    },
+    {
+      "id": "R12345",
+      "title": "budget 12345: provider + treasury + evaluator payouts equal the budget",
+      "pass": true,
+      "expected": "12345",
+      "observed": "12345"
+    },
+    {
+      "id": "J1",
+      "title": "evaluator can reject a Funded job",
+      "pass": true,
+      "expected": "true",
+      "observed": "true"
+    },
+    {
+      "id": "J2",
+      "title": "client is refunded the full budget on reject, and no fee is taken",
+      "pass": true,
+      "expected": "1000000",
+      "observed": "1000000"
+    },
+    {
+      "id": "J3",
+      "title": "treasury and evaluator receive nothing on reject",
+      "pass": true,
+      "expected": "0",
+      "observed": "0"
+    },
+    {
+      "id": "X1",
+      "title": "anyone can claim the refund after expiry",
+      "pass": true,
+      "expected": "true",
+      "observed": "true"
+    },
+    {
+      "id": "X2",
+      "title": "client is refunded the full budget on expiry, and no fee is taken",
+      "pass": true,
+      "expected": "1000000",
+      "observed": "1000000"
+    }
+  ]
+}

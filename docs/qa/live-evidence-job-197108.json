@@ -1,0 +1,140 @@
+{
+  "schemaVersion": "arcpilot.evidence/1",
+  "arcpilotVersion": "0.1.0",
+  "runId": "run_953e27a0b943",
+  "source": "cli",
+  "jobId": "197108",
+  "chainId": 5042002,
+  "contractAddress": "0x0747EEf0706327138c69792bF28Cd525089e4583",
+  "deliverableHash": "90e1db9d33f339f63af5d76f90cfb796f50b046f512b6f9fffde1cb8d1137e5f",
+  "evaluatorId": "api-research-report-my5jl41n1",
+  "evaluatorConfigVersion": 1,
+  "configHash": "eba77f7e50f05cba457566618df26b13b247496b1678c3c8933b8c0344ec8389",
+  "checks": [
+    {
+      "ruleId": "r_json",
+      "type": "file_format",
+      "version": 1,
+      "label": "Deliverable is valid JSON",
+      "config": {
+        "rawFormat": "json"
+      },
+      "expected": {
+        "rawFormat": "json",
+        "allowedExtensions": null
+      },
+      "actual": "ok",
+      "result": "pass",
+      "explanation": "Format checks passed."
+    },
+    {
+      "ruleId": "r_fields",
+      "type": "required_fields",
+      "version": 1,
+      "label": "Required fields: title, summary, sources",
+      "config": {
+        "fields": [
+          "title",
+          "summary",
+          "sources"
+        ]
+      },
+      "expected": [
+        "title",
+        "summary",
+        "sources"
+      ],
+      "actual": {
+        "missing": []
+      },
+      "result": "pass",
+      "explanation": "All required fields are present and non-empty."
+    },
+    {
+      "ruleId": "r_sources",
+      "type": "min_array_items",
+      "version": 1,
+      "label": "At least three sources",
+      "config": {
+        "path": "sources",
+        "min": 3
+      },
+      "expected": "sources has at least 3 items",
+      "actual": 3,
+      "result": "pass",
+      "explanation": "sources has 3 items (minimum 3)."
+    },
+    {
+      "ruleId": "r_placeholder",
+      "type": "expected_value",
+      "version": 1,
+      "label": "Title is not a placeholder",
+      "config": {
+        "path": "title",
+        "operator": "not_equals",
+        "value": "TODO"
+      },
+      "expected": "title not_equals \"TODO\"",
+      "actual": "Arc developer tooling landscape",
+      "result": "pass",
+      "explanation": "title satisfies \"not_equals\"."
+    },
+    {
+      "ruleId": "r_hash",
+      "type": "sha256_match",
+      "version": 1,
+      "label": "Declared SHA-256 matches deliverable",
+      "config": {
+        "source": "declared"
+      },
+      "expected": "90e1db9d33f339f63af5d76f90cfb796f50b046f512b6f9fffde1cb8d1137e5f",
+      "actual": "90e1db9d33f339f63af5d76f90cfb796f50b046f512b6f9fffde1cb8d1137e5f",
+      "result": "pass",
+      "explanation": "Computed SHA-256 matches the expected hash."
+    },
+    {
+      "ruleId": "r_deadline",
+      "type": "deadline",
+      "version": 1,
+      "label": "Submitted at least 24h before job expiry",
+      "config": {
+        "mode": "before_expiry",
+        "secondsBeforeExpiry": 86400
+      },
+      "expected": "submittedAt <= 2026-12-29T07:43:33.000Z",
+      "actual": "2026-12-27T07:43:53.000Z",
+      "result": "pass",
+      "explanation": "Submission arrived on or before the deadline."
+    },
+    {
+      "ruleId": "r_expiry",
+      "type": "job_expiry",
+      "version": 1,
+      "label": "Evaluated before job expiry",
+      "config": {
+        "minBufferSeconds": 0
+      },
+      "expected": "submission and evaluation before 2026-12-30T07:43:33.000Z",
+      "actual": {
+        "submittedAt": "2026-12-27T07:43:53.000Z",
+        "evaluatedAt": "2026-12-27T07:43:58.000Z"
+      },
+      "result": "pass",
+      "explanation": "Submission and evaluation are inside the job expiry window."
+    }
+  ],
+  "result": "complete",
+  "verdictReason": "All 7 deterministic checks passed.",
+  "suggestedReason": "0xee2f9d65524ec80ac7bd06fa9b419f9d6632492084ee342b434201ca35227246",
+  "timestamp": "2026-12-27T07:43:58.150Z",
+  "integrity": {
+    "algorithm": "sha256",
+    "canonicalization": "arcpilot-c14n/1",
+    "hash": "0e1e5b135705b2ed740ee25cdc29edc76a295262f7a0a22e558a29a70c16d904"
+  },
+  "signature": {
+    "scheme": "eip191",
+    "signer": "0x55DE1D1fFB96dF7bC1A83fe8118D54792b94e16d",
+    "signature": "0xc1c614c0912a7f3c196db6923c47300bd378b07730e9438cb3f1c61e0521a0841e16f950424b4a0d11466cc5a98cc47e0f9b349521765b4f89049b5cb5989ee41c"
+  }
+}

@@ -71,7 +71,7 @@ export default function PreviewTab({ draft }: { draft: EvaluatorConfig }) {
                 {r.failureReason && <span className="text-xs text-danger">{r.failureReason}</span>}
               </div>
             ))}
-            <p className="text-xs text-subtle mt-1">Built-in scenarios assume the rule IDs of the API Research Report template; a draft with other IDs will fail some of them. Use the Simulation Lab to author your own cases.</p>
+            <p className="text-xs text-subtle mt-1">Built-in scenarios assume the rule IDs of the API Research Report template; a draft with other IDs will fail some of them. Use the Scenario Lab to author your own cases.</p>
           </div>
         )}
       </div>

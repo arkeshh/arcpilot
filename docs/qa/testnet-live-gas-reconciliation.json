@@ -1,0 +1,37 @@
+{
+  "note": "Balances are in the 6-decimal ERC-20 view of USDC. Gas is paid from the same pool, so a wallet balance moves by gas as well as by the budget.",
+  "gasPaidByRoleAtomic6": {
+    "client": "17155",
+    "provider": "5149",
+    "evaluator": "4178"
+  },
+  "job2ClientGasAtomic6": "8300",
+  "wholeRun": [
+    {
+      "role": "client",
+      "expected": "-27155",
+      "observed": "-27158",
+      "difference": "-3",
+      "toleranceFromRounding": "6",
+      "withinRounding": true
+    },
+    {
+      "role": "provider",
+      "expected": "4851",
+      "observed": "4850",
+      "difference": "-1",
+      "toleranceFromRounding": "3",
+      "withinRounding": true
+    },
+    {
+      "role": "evaluator",
+      "expected": "-4178",
+      "observed": "-4179",
+      "difference": "-1",
+      "toleranceFromRounding": "2",
+      "withinRounding": true
+    }
+  ],
+  "allWithinRounding": true,
+  "interpretation": "Job 1 moves exactly the 0.01 USDC budget from client to provider. Job 2 returns the budget to the client in full, so the client only loses gas on it."
+}

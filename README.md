@@ -4,7 +4,7 @@ ArcPilot is an open-source developer workbench for creating, simulating, testing
 
 Built with [Arc Studio](https://studio.arc.io)
 
-Status: read-only testnet tool, release-readiness review done on 2026-12-25. Not yet deployed publicly, and live testnet transactions have not been run (see `docs/RELEASE-CHECKLIST.md`).
+Status: read-only testnet tool. Release-readiness review done on 2026-12-25. A live demo is deployed on Vercel, and a real lifecycle (one completion, one refund, 0.01 USDC each) was run on Arc Testnet on 2026-12-27 (see `docs/qa/TESTNET-LIVE-REPORT.md`). Not independently audited. See `docs/RELEASE-CHECKLIST.md`.
 
 ## What you can do
 
@@ -15,6 +15,10 @@ Status: read-only testnet tool, release-readiness review done on 2026-12-25. Not
 - Generate, export, import and verify evidence bundles with an integrity hash. A bundle can optionally be signed with a wallet (EIP-191, nothing sent onchain), and compared with an inspected onchain job (chain, contract, job ID, state, deliverable commitment, recorded reason, evaluator).
 - Track test runs, set a baseline and catch regressions. Export JSON, JUnit XML and Markdown.
 - Use the same engine from the command line and from CI.
+
+### The interface
+
+A dark-first command center (with a light theme): a sidebar in three sections, Workspace (Overview, Evaluator Studio, Scenario Lab, Contract Inspector), Verification (Conformance Center, Evidence Vault, Regression History) and Resources (Documentation, Settings). A top bar shows the workspace, a live Arc Testnet indicator, the read-only status and a search box. Press Ctrl/Cmd + K anywhere to jump to a page, an evaluator, a scenario, an evidence bundle, a run or a guide. The sidebar collapses to icons, and on phones it is a drawer. Destructive actions ask for confirmation. Page names and what changed are listed in `docs/INTERFACE-NOTES.md`.
 
 ERC-8183 is a draft standard and implementations differ. The Arc Testnet reference deployment differs from the draft in several places; they are listed in `docs/qa/CONFORMANCE-REPORT.md` and in the app's Docs.
 
@@ -50,15 +54,25 @@ bun run cli verify-evidence evidence.json
 
 `run-suite` exits non-zero when a test fails or regresses against `--baseline`. A GitHub Actions example is in `examples/github-actions/arcpilot.yml`.
 
+### MCP server for AI agents
+
+`bun run mcp` starts a read-only Model Context Protocol server over stdio (list templates, validate a config, evaluate a deliverable, verify evidence). It uses the same engine as the app and has no network, file or key access. See the Documentation page for a client configuration.
+
 ## Verification scripts
 
 | Command | What it does | Needs |
 | --- | --- | --- |
 | `bun run qa:testnet` | Read-only checks of the Arc Testnet reference deployment (chain ID, bytecode, ABI selectors, recent jobs) | Network access |
+| `bun run qa:fees` | Fee-split and funded-reject checks on a local anvil fork (impersonated admin, stand-in ERC-20, nothing sent to testnet). Needs `anvil` running as shown in the script header | anvil, forge |
+| `bun run qa:live` | Sends REAL Arc Testnet transactions (0.01 USDC jobs) from three throwaway wallets whose keys you supply in `KEYS_FILE`. Needs funded wallets. Do not point it at mainnet | Network access, testnet USDC |
 | `bun run qa:fork` | Runs the 8-difference conformance suite, lifecycle, authorization and duplicate-settlement tests on a local fork. Sends nothing to testnet | `anvil` (Foundry) running: `anvil --fork-url https://rpc.testnet.arc.io --port 8545 --chain-id 5042002 --silent` |
 | `bun run qa:e2e` | Browser suite (79 checks) against a running build | Playwright and Chromium (not project dependencies), `PLAYWRIGHT_MODULE` and `BASE_URL` set |
 
 Results from the last run are in `docs/qa/`.
+
+## Contributing and security
+
+See `CONTRIBUTING.md` and `SECURITY.md`. ArcPilot has not been independently audited.
 
 ## Documentation
 

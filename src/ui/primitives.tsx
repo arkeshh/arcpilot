@@ -22,10 +22,10 @@ export function Logo({ size = 28 }: { size?: number }) {
 
 export function PageHeader({ title, subtitle, actions }: { title: string; subtitle?: ReactNode; actions?: ReactNode }) {
   return (
-    <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
+    <div className="flex flex-wrap items-end justify-between gap-4 mb-5">
       <div className="min-w-0">
-        <h1 className="display text-3xl font-semibold text-balance">{title}</h1>
-        {subtitle && <p className="text-muted mt-1.5 max-w-[65ch] text-pretty">{subtitle}</p>}
+        <h1 className="display text-2xl font-semibold text-balance">{title}</h1>
+        {subtitle && <p className="text-muted mt-1 max-w-[70ch] text-pretty text-[13.5px]">{subtitle}</p>}
       </div>
       {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
     </div>
@@ -58,10 +58,31 @@ export function StatusBadge({ status }: { status: 'PASS' | 'FAIL' | 'pass' | 'fa
   return <span className={`badge ${s === 'PASS' ? 'badge-pass' : s === 'FAIL' ? 'badge-fail' : 'badge-warn'}`}>{s}</span>
 }
 
+/** A small coloured status dot. Colour is never the only signal: pair it with text. */
+export function Dot({ tone }: { tone: 'success' | 'danger' | 'warn' | 'idle' | 'info' }) {
+  const c = { success: 'bg-success', danger: 'bg-danger', warn: 'bg-warn', idle: 'bg-subtle', info: 'bg-accent' }[tone]
+  return <span className={`inline-block size-2 rounded-full shrink-0 ${c}`} aria-hidden="true" />
+}
+
+/** Card with a titled header row. Keeps section headers consistent across pages. */
+export function Panel({ title, aside, children, className = '' }: { title?: ReactNode; aside?: ReactNode; children: ReactNode; className?: string }) {
+  return (
+    <section className={`card ${className}`}>
+      {(title || aside) && (
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-3 border-b border-line">
+          {title && <h2 className="font-semibold text-[14px]">{title}</h2>}
+          {aside && <div className="flex flex-wrap items-center gap-2 text-xs text-subtle">{aside}</div>}
+        </div>
+      )}
+      <div className="p-4">{children}</div>
+    </section>
+  )
+}
+
 export function EmptyState({ icon: Icon, title, body, action }: { icon: LucideIcon; title: string; body: string; action?: ReactNode }) {
   return (
-    <div className="card flex flex-col items-center text-center gap-3 py-12 px-6">
-      <Icon size={28} className="text-subtle" />
+    <div className="card flex flex-col items-center text-center gap-3 py-10 px-6">
+      <span className="grid place-items-center size-11 rounded-xl bg-surface-strong border border-line"><Icon size={22} className="text-subtle" /></span>
       <div className="font-semibold">{title}</div>
       <p className="text-muted text-sm max-w-[48ch] text-pretty">{body}</p>
       {action}
@@ -105,7 +126,7 @@ export function CopyValue({ value, short = true, label }: { value: string; short
 
 export function Tabs<T extends string>({ tabs, value, onChange }: { tabs: Array<{ id: T; label: string }>; value: T; onChange: (t: T) => void }) {
   return (
-    <div role="tablist" className="flex flex-wrap gap-1">
+    <div role="tablist" className="flex flex-wrap gap-1 border-b border-line">
       {tabs.map((t) => (
         <button key={t.id} role="tab" type="button" className="tab" aria-selected={value === t.id} onClick={() => onChange(t.id)}>
           {t.label}
@@ -123,12 +144,23 @@ export function Stat({ label, value, tone }: { label: string; value: ReactNode; 
   return (
     <div className="card p-4">
       <div className="eyebrow">{label}</div>
-      <div className={`display text-3xl font-semibold mt-1 tabular-nums ${tone === 'success' ? 'text-success' : tone === 'danger' ? 'text-danger' : ''}`}>{value}</div>
+      <div className={`display text-2xl font-semibold mt-1 tabular-nums ${tone === 'success' ? 'text-success' : tone === 'danger' ? 'text-danger' : ''}`}>{value}</div>
     </div>
   )
 }
 
 export const fmtTime = (iso: string) => new Date(iso).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'medium' })
+/** "5 min ago", "2 h ago", "3 d ago". Falls back to the date for anything older than a month. */
+export function fmtRel(iso: string, now = Date.now()): string {
+  const s = Math.max(0, Math.round((now - new Date(iso).getTime()) / 1000))
+  if (s < 45) return 'just now'
+  if (s < 3600) return `${Math.round(s / 60)} min ago`
+  if (s < 86_400) return `${Math.round(s / 3600)} h ago`
+  if (s < 30 * 86_400) return `${Math.round(s / 86_400)} d ago`
+  return new Date(iso).toLocaleDateString()
+}
+/** Run suites keep their original internal names so saved baselines stay valid; the page is called Scenario Lab now. */
+export const suiteLabel = (suite: string) => suite.replace(/^Simulation Lab/, 'Scenario Lab')
 export const fmtUnix = (s: number) => new Date(s * 1000).toISOString().replace('.000Z', 'Z')
 
 export function readFileText(file: File): Promise<string> {

@@ -2,6 +2,7 @@ import {
   createPublicClient,
   decodeErrorResult,
   decodeEventLog,
+  toFunctionSelector,
   decodeFunctionResult,
   encodeFunctionData,
   http,
@@ -341,3 +342,53 @@ export function shortError(e: unknown): string {
 
 /** Placeholder used as a caller that holds no role on any job. It is NOT a real user. */
 export const STRANGER_ADDRESS: Address = '0x000000000000000000000000000000000000dEaD'
+
+/** ERC-1967 implementation slot: keccak256("eip1967.proxy.implementation") - 1. */
+export const EIP1967_IMPL_SLOT = '0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc' as const
+
+/**
+ * Implementations whose behaviour ArcPilot's conformance matrix was actually checked against, keyed by lowercase address.
+ * An upgradeable proxy can point somewhere else tomorrow, so the matrix is only evidence about the code listed here.
+ */
+export const VERIFIED_IMPLEMENTATIONS: Record<string, string> = {
+  '0xa316fd02827242d537f84730f8a37d0ba5fd351a': 'AgenticCommerce implementation behind the Arc Testnet reference proxy. Source verified on the Arc Testnet explorer; checked on a local fork on 2026-12-25 and with live transactions on 2026-12-27.',
+}
+
+export interface DeploymentInfo {
+  /** Where the proxy points, when the contract is an ERC-1967 proxy. */
+  implementation?: Address
+  isProxy: boolean
+  /** Size in bytes of the code that actually runs (the implementation for a proxy). */
+  codeBytes: number
+  /** Which fund(...) selector the running code contains. */
+  fund: 'two-argument' | 'three-argument' | 'both' | 'none'
+  /** ABI profile implied by the fund selector. Undefined when it cannot be told. */
+  detectedProfile?: AbiProfile
+  /** True when the running code is an implementation the conformance matrix was checked against. */
+  recognized: boolean
+  note: string
+}
+
+const FUND_TWO = toFunctionSelector('fund(uint256,bytes)').slice(2)
+const FUND_THREE = toFunctionSelector('fund(uint256,uint256,bytes)').slice(2)
+
+/** Reads the proxy slot and the running code (read-only) to say which code answers for this address and which ABI it exposes. */
+export async function inspectDeployment(client: PublicClient, contract: Address): Promise<DeploymentInfo> {
+  const slot = await withRetry(() => client.getStorageAt({ address: contract, slot: EIP1967_IMPL_SLOT }))
+  const raw = slot && /^0x[0-9a-fA-F]{64}$/.test(slot) ? `0x${slot.slice(26)}` : ''
+  const isProxy = raw !== '' && !/^0x0{40}$/.test(raw)
+  const implementation = isProxy ? (raw as Address) : undefined
+  const code = (await withRetry(() => client.getCode({ address: implementation ?? contract }))) ?? '0x'
+  const hex = code.toLowerCase().slice(2)
+  const two = hex.includes(FUND_TWO.toLowerCase())
+  const three = hex.includes(FUND_THREE.toLowerCase())
+  const fund: DeploymentInfo['fund'] = two && three ? 'both' : two ? 'two-argument' : three ? 'three-argument' : 'none'
+  const detectedProfile: AbiProfile | undefined = fund === 'two-argument' ? 'arc-reference' : fund === 'three-argument' ? 'spec-draft' : undefined
+  const recognized = !!implementation && implementation.toLowerCase() in VERIFIED_IMPLEMENTATIONS
+  const note = recognized
+    ? VERIFIED_IMPLEMENTATIONS[implementation.toLowerCase()]
+    : isProxy
+      ? 'This proxy points to an implementation the conformance matrix was not checked against. Its behaviour may differ from the matrix.'
+      : 'This address is not an ERC-1967 proxy, so there is no implementation to compare. The conformance matrix was not checked against this code.'
+  return { implementation, isProxy, codeBytes: hex.length / 2, fund, detectedProfile, recognized, note }
+}

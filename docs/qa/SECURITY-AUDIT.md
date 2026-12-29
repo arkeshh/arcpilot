@@ -61,3 +61,10 @@ Severity is my own estimate: High, Medium, Low, Info.
 ## Verdict on release
 
 No unresolved Critical or High finding blocks a **public testnet demo** of a read-only tool, provided the demo text keeps the R-1 and R-2 limits visible (the in-app Docs already do). R-1 means the evidence feature must not be presented as proof of authorship.
+
+
+## Update 2026-12-27
+
+- **R-2 (evidence not bound to chain)** is further mitigated: the Evidence Vault can fetch the job a bundle names and compare it in one click. It remains an explicit action, and sample bundles name no chain.
+- **New surface: custom RPC (Settings).** Only https URLs (and http for localhost) are accepted, and a saved value that fails that test is dropped on load. Risks that remain by design: a URL containing a provider key is stored unencrypted in the browser's local storage, and a custom RPC can return false chain data. The setting applies to Arc Testnet only. Severity: Low, user-initiated.
+- **New surface: implementation check.** Read-only (`eth_getStorageAt`, `eth_getCode`). A wrong or hostile RPC can misreport the implementation, like any other chain read; the badge is a warning aid, not proof.

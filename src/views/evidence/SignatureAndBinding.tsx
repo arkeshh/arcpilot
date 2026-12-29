@@ -5,9 +5,10 @@ import { useAccount, useSignMessage } from 'wagmi'
 import { attachSignature, bindEvidenceToJob, evidenceSigningMessage, type BindingStatus, type VerificationReport } from '@/engine/evidence'
 import type { EvidenceBundle } from '@/engine/types'
 import { useNav } from '@/nav'
-import { actions } from '@/store/store'
+import { actions, getState } from '@/store/store'
 import { CopyValue, Notice } from '@/ui/primitives'
-import { useSession } from '../inspector/session'
+import { getChain } from '@/onchain-facts'
+import { runLookup, setForm, useSession } from '../inspector/session'
 
 const TONE: Record<BindingStatus, string> = { pass: 'badge badge-pass', warn: 'badge badge-warn', fail: 'badge badge-fail' }
 const LABEL: Record<BindingStatus, string> = { pass: 'MATCH', warn: 'UNCONFIRMED', fail: 'MISMATCH' }
@@ -46,6 +47,18 @@ export default function SignatureAndBinding({ id, bundle, ver }: { id: string; b
         }
       : null
   const checks = facts ? bindEvidenceToJob(bundle, facts, sig) : []
+  // One click: read the job the bundle itself names, so nobody has to copy a contract address and job ID by hand.
+  const bundleChain = bundle.chainId && getChain(bundle.chainId) ? bundle.chainId : undefined
+  const canFetch = !!(bundleChain && bundle.contractAddress && /^\d+$/.test(bundle.jobId))
+  const fetchOwnJob = () => {
+    setForm({ chainId: bundleChain!, contract: bundle.contractAddress!, jobId: bundle.jobId, lookback: String(getState().settings.eventLookback) })
+    void runLookup()
+  }
+  const FetchButton = (
+    <button className="btn btn-sm btn-primary" disabled={!canFetch || session.status === 'loading'} onClick={fetchOwnJob}>
+      {session.status === 'loading' ? 'Reading the chain…' : `Fetch job ${bundle.jobId} from the chain`}
+    </button>
+  )
 
   return (
     <div className="grid gap-4">
@@ -75,12 +88,19 @@ export default function SignatureAndBinding({ id, bundle, ver }: { id: string; b
         </div>
         {!facts ? (
           <div className="grid gap-2 justify-items-start">
-            <p className="text-sm text-muted text-pretty">Inspect the job in the Job Inspector first. This panel then compares the bundle with that job's chain, contract, state, deliverable commitment, recorded reason and evaluator.</p>
-            <button className="btn btn-sm" onClick={() => nav('inspector')}>Open the Job Inspector</button>
+            <p className="text-sm text-muted text-pretty">Fetch the job this bundle names, or inspect any job in the Contract Inspector. This panel then compares the bundle with that job's chain, contract, state, deliverable commitment, recorded reason and evaluator.</p>
+            <div className="flex flex-wrap items-center gap-2">
+              {FetchButton}
+              <button className="btn btn-sm" onClick={() => nav('inspector')}>Open the Contract Inspector</button>
+            </div>
+            {!canFetch && <p className="text-xs text-subtle text-pretty">This bundle does not name a registered chain, a contract and a numeric job ID, so there is nothing to fetch. Bundles generated from sample scenarios are not tied to a chain. Open the Contract Inspector to compare it with a job you choose.</p>}
           </div>
         ) : (
           <>
-            <p className="text-sm text-muted">Compared with job {facts.jobId} at {facts.contract} (state {facts.state}).</p>
+            <div className="flex flex-wrap items-center gap-3">
+              <p className="text-sm text-muted">Compared with job {facts.jobId} at {facts.contract} (state {facts.state}).</p>
+              {canFetch && facts.jobId !== bundle.jobId && FetchButton}
+            </div>
             <div className="grid gap-2">
               {checks.map((c) => (
                 <div key={c.id} className="card-inner p-3 text-sm grid gap-1">

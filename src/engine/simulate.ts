@@ -88,11 +88,15 @@ export function compareExpected(expected: SimExpected, actual: SimActual): strin
   return out
 }
 
-export async function runSuite(name: string, tests: TestCase[], config: EvaluatorConfig, options?: MachineOptions): Promise<SuiteRun> {
+export async function runSuite(name: string, tests: TestCase[], config: EvaluatorConfig, options?: MachineOptions, onResult?: (result: TestResult, done: number, total: number) => void): Promise<SuiteRun> {
   const t0 = performance.now()
   const startedAt = new Date().toISOString()
   const results: TestResult[] = []
-  for (const t of tests) results.push(await runTestCase(t, config, options))
+  for (const t of tests) {
+    const r = await runTestCase(t, config, options)
+    results.push(r)
+    onResult?.(r, results.length, tests.length)
+  }
   return {
     id: newId('run'),
     suite: name,

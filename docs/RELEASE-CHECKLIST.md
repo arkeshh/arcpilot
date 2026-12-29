@@ -5,7 +5,7 @@ Legend: [x] done and evidenced, [ ] not done. Nothing is ticked without a result
 ## Code health
 
 - [x] `bun run check` (lint then typecheck): 0 warnings, 0 errors
-- [x] `bun run test`: 7 files, 104 tests pass
+- [x] `bun run test`: 12 files, 133 tests pass
 - [x] `bunx vite build`: succeeds (large-chunk warning, see limitations)
 - [x] Clean checkout: copied without `node_modules`, `.env` or build output, then `bun install --frozen-lockfile`, `bun run check`, tests, build and CLI all passed
 - [x] `.gitignore` present (it was missing); `.env` and recovery files ignored
@@ -15,7 +15,7 @@ Legend: [x] done and evidenced, [ ] not done. Nothing is ticked without a result
 
 ## Functional QA
 
-- [x] Browser suite: 82 of 82 checks pass in headless Chromium (`docs/qa/QA-REPORT.md`). Two checks depend on the public RPC and failed intermittently in earlier runs; see the report
+- [x] Browser suite: 95 of 95 checks pass in headless Chromium (after the 2026-12-27 interface redesign and the implementation, RPC and fee additions) (`docs/qa/QA-REPORT.md`). Two checks depend on the public RPC and failed intermittently in earlier runs; see the report
 - [x] Fresh browser profile used for the suite
 - [x] Dark and light themes, 375, 768 and 1440 px, all 8 views: no horizontal overflow
 - [x] CLI: every command, success and failure exit codes (`docs/qa/cli-results.txt`)
@@ -28,8 +28,10 @@ Legend: [x] done and evidenced, [ ] not done. Nothing is ticked without a result
 - [x] Eight known differences reproduced and documented (`docs/qa/CONFORMANCE-REPORT.md`)
 - [x] Live reads: chain ID, RPC, proxy and implementation bytecode, ABI selectors, jobs and events (`docs/qa/TESTNET-VERIFICATION.md`)
 - [x] Lifecycle, refund, unauthorized and duplicate paths executed on a local fork (not on testnet)
-- [ ] Real lifecycle transactions on Arc Testnet: **BLOCKED**, needs your explicit approval and a funded test wallet
-- [ ] Non-zero budget payouts and fees verified: **BLOCKED**, same reason
+- [x] Real lifecycle transactions on Arc Testnet (completion and refund, 11 transactions, approved by the owner): `docs/qa/TESTNET-LIVE-REPORT.md`. 39 of 41 live checks passed; the 2 failures were a flaw in my balance checks (gas is paid in the same USDC), reconciled from receipts
+- [x] Non-zero budget payout and refund verified live (0.01 USDC)
+- [x] Fee split verified on a local fork (2% platform, 1% evaluator): exact payouts, payouts always sum to the budget, no fee on reject or expiry refund. Used a stand-in ERC-20 because anvil cannot run Arc's USDC token, so not verified with the real token and not live (`docs/qa/fork-fees-results.json`)
+- [ ] Hooks NOT verified: none was executed anywhere
 - [ ] Hooks verified
 - [x] Model profile for the Arc reference implementation agrees with the real contract on all 9 fork comparisons (`docs/qa/fork-results-reference-profile.json`)
 
@@ -51,7 +53,7 @@ Legend: [x] done and evidenced, [ ] not done. Nothing is ticked without a result
 
 ## Deployment
 
-- [ ] Public testnet deployment: **BLOCKED**, no hosting account connected in this session
+- [x] Public testnet deployment on Vercel (3 smoke checks on the live URL; the full 82-check suite was run on the local build only)
 - [ ] Deployed URL verified independently with `scripts/qa/e2e.mjs`
 - URL: (none yet)
 - Verified on: (not yet)

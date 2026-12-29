@@ -52,4 +52,4 @@ Full results are in `docs/qa/`. Summary of what changed implementation notes:
   - Single-column grids shrink below their widest child, fixing sideways scrolling on phones.
   - `.gitignore` added.
   - `scripts/compass-deploy*.ts` (Arc Studio template files that need a package only present inside Arc Studio) are excluded from lint and typecheck so a clean checkout passes `bun run check`.
-- Still not verified: real transactions on Arc Testnet, non-zero budget payouts and fees, hooks. See `docs/qa/TESTNET-VERIFICATION.md`.
+- Real transactions on Arc Testnet were run on 2026-12-27 (completion and refund, 0.01 USDC each): `docs/qa/TESTNET-LIVE-REPORT.md`. Still not verified: fee splits (both fees are 0 on this deployment) and hooks.

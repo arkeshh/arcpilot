@@ -23,7 +23,7 @@ interface Row {
 export default function OnchainTab({ options }: { options: MachineOptions }) {
   const s = useSession()
   const go = useNav()
-  const [profile, setProfile] = useState<AbiProfile>('arc-reference')
+  const [profile, setProfile] = useState<AbiProfile>(s.deployment?.detectedProfile ?? 'arc-reference')
   const [rows, setRows] = useState<Row[]>([])
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState<string | null>(null)

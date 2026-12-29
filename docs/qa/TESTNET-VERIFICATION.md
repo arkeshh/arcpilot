@@ -1,6 +1,6 @@
 # Arc Testnet integration verification
 
-Date: 2026-12-25. No transaction was sent to Arc Testnet in this review, so **there are no testnet transaction hashes to report**. Everything below is either a read of live testnet state or an execution on a local fork.
+Date: 2026-12-25, updated 2026-12-27. **Update:** the live lifecycle that was blocked on 2026-12-25 was run on 2026-12-27 with the owner's approval. Its transactions and results are in `docs/qa/TESTNET-LIVE-REPORT.md`. The rest of this file is the original 2026-12-25 review, in which no transaction was sent to Arc Testnet. Everything below is either a read of live testnet state or an execution on a local fork.
 
 ## 1. Live testnet reads (`bun run qa:testnet`)
 
@@ -45,8 +45,8 @@ Executed against the real reference bytecode on `anvil --fork-url https://rpc.te
 
 | Item | Status | Reason |
 | --- | --- | --- |
-| Real lifecycle transactions on Arc Testnet (create, fund, submit, complete, refund) | **BLOCKED** | Needs a funded wallet to sign. You asked for explicit approval before any signing or write, and none was given. ArcPilot itself never signs |
-| Non-zero budget payouts, fee splits, USDC balance changes | **BLOCKED** | Needs real testnet USDC balances. The fork has none, and USDC on Arc is also the gas token |
+| Real lifecycle transactions on Arc Testnet (create, fund, submit, complete, refund) | **Done on 2026-12-27, see TESTNET-LIVE-REPORT.md** (originally BLOCKED) | Needed a funded wallet to sign. You asked for explicit approval before any signing or write, and none was given. ArcPilot itself never signs |
+| Non-zero budget payouts and USDC balance changes | **Done on 2026-12-27** (0.01 USDC, see TESTNET-LIVE-REPORT.md). Fee splits remain unverified because both fees are 0 |  Needs real testnet USDC balances. The fork has none, and USDC on Arc is also the gas token |
 | Hook behaviour | Not tested | Out of scope |
 | Funded, Submitted, Rejected and Expired jobs on live testnet data | Not covered live | Only Completed jobs were found among the sampled recent jobs |
 

@@ -1,0 +1,564 @@
+{
+  "chainId": 5042002,
+  "contract": "0x0747EEf0706327138c69792bF28Cd525089e4583",
+  "paymentToken": "0x3600000000000000000000000000000000000000",
+  "startedAtBlock": "79496387",
+  "wallets": {
+    "client": "0x7fe12d8ad95b02666e181B1DEEcE933a05097115",
+    "provider": "0xec42ccE58d797ea700255f365274CAEC417B1c5B",
+    "evaluator": "0x55DE1D1fFB96dF7bC1A83fe8118D54792b94e16d"
+  },
+  "jobs": {
+    "completion": "197108",
+    "refund": "197109"
+  },
+  "balances": {
+    "start": {
+      "client": "20000000",
+      "provider": "20000000",
+      "evaluator": "20000000",
+      "contract": "7477857204"
+    },
+    "afterFundJob1": {
+      "client": "19981143",
+      "provider": "19997946",
+      "evaluator": "20000000",
+      "contract": "7477867204"
+    },
+    "afterCompleteJob1": {
+      "client": "19981143",
+      "provider": "20006903",
+      "evaluator": "19997801",
+      "contract": "7477857204"
+    },
+    "end": {
+      "client": "19972842",
+      "provider": "20004850",
+      "evaluator": "19995821",
+      "contract": "7477857204"
+    }
+  },
+  "steps": [
+    {
+      "n": 1,
+      "label": "createJob: ArcPilot live test 1: completion",
+      "role": "client",
+      "fn": "createJob",
+      "kind": "tx",
+      "outcome": "success",
+      "txHash": "0x47137c60f24cb1a79714735055a531872bc8173903aa5f39e248ed392023d582",
+      "explorer": "https://explorer.testnet.arc.io/tx/0x47137c60f24cb1a79714735055a531872bc8173903aa5f39e248ed392023d582",
+      "block": "79496389",
+      "gasUsed": "202736",
+      "events": [
+        "JobCreated"
+      ]
+    },
+    {
+      "n": 2,
+      "label": "setBudget by the client is rejected (reference: provider only)",
+      "role": "client",
+      "fn": "setBudget",
+      "kind": "eth_call",
+      "outcome": "reverts: reverted with Unauthorized()",
+      "note": "eth_call only, no transaction sent"
+    },
+    {
+      "n": 3,
+      "label": "setBudget 0.01 USDC (provider)",
+      "role": "provider",
+      "fn": "setBudget",
+      "kind": "tx",
+      "outcome": "success",
+      "txHash": "0xf995a577ec56df4feee68384445588ae2782db3d43539ef370a7f259dea7aae2",
+      "explorer": "https://explorer.testnet.arc.io/tx/0xf995a577ec56df4feee68384445588ae2782db3d43539ef370a7f259dea7aae2",
+      "block": "79496398",
+      "gasUsed": "82124",
+      "events": [
+        "BudgetSet"
+      ]
+    },
+    {
+      "n": 4,
+      "label": "approve USDC",
+      "role": "client",
+      "fn": "approve",
+      "kind": "tx",
+      "outcome": "success",
+      "txHash": "0x27eea1aa8797b2921f321c1364d5633cca5cb5ef829c8dfff64950296211ef12",
+      "explorer": "https://explorer.testnet.arc.io/tx/0x27eea1aa8797b2921f321c1364d5633cca5cb5ef829c8dfff64950296211ef12",
+      "block": "79496408",
+      "gasUsed": "55426",
+      "events": []
+    },
+    {
+      "n": 5,
+      "label": "submit before funding is rejected (budget is not zero)",
+      "role": "provider",
+      "fn": "submit",
+      "kind": "eth_call",
+      "outcome": "reverts: reverted with WrongStatus()",
+      "note": "eth_call only, no transaction sent"
+    },
+    {
+      "n": 6,
+      "label": "fund",
+      "role": "client",
+      "fn": "fund",
+      "kind": "tx",
+      "outcome": "success",
+      "txHash": "0xdc76643fbb1dfea1b084ef0c446317291512999a35fbe796a8d1f39feb449cfb",
+      "explorer": "https://explorer.testnet.arc.io/tx/0xdc76643fbb1dfea1b084ef0c446317291512999a35fbe796a8d1f39feb449cfb",
+      "block": "79496418",
+      "gasUsed": "96084",
+      "events": [
+        "JobFunded"
+      ]
+    },
+    {
+      "n": 7,
+      "label": "submit deliverable hash (sha256 of the report)",
+      "role": "provider",
+      "fn": "submit",
+      "kind": "tx",
+      "outcome": "success",
+      "txHash": "0x57e1279507363496705daf14d07a3342bf58cbf5d6d62b87636475ab052f423b",
+      "explorer": "https://explorer.testnet.arc.io/tx/0x57e1279507363496705daf14d07a3342bf58cbf5d6d62b87636475ab052f423b",
+      "block": "79496427",
+      "gasUsed": "41723",
+      "events": [
+        "JobSubmitted"
+      ]
+    },
+    {
+      "n": 8,
+      "label": "complete by the provider is rejected",
+      "role": "provider",
+      "fn": "complete",
+      "kind": "eth_call",
+      "outcome": "reverts: reverted with Unauthorized()",
+      "note": "eth_call only, no transaction sent"
+    },
+    {
+      "n": 9,
+      "label": "complete by the client is rejected",
+      "role": "client",
+      "fn": "complete",
+      "kind": "eth_call",
+      "outcome": "reverts: reverted with Unauthorized()",
+      "note": "eth_call only, no transaction sent"
+    },
+    {
+      "n": 10,
+      "label": "complete by an unrelated address is rejected",
+      "role": "stranger",
+      "fn": "complete",
+      "kind": "eth_call",
+      "outcome": "reverts: reverted with Unauthorized()",
+      "note": "eth_call only, no transaction sent"
+    },
+    {
+      "n": 11,
+      "label": "complete with the evidence reason",
+      "role": "evaluator",
+      "fn": "complete",
+      "kind": "tx",
+      "outcome": "success",
+      "txHash": "0xdca674c47c4913cf6ce3ab82ad8e17f4e05dc7463bff786c2b105dcc9a2660a1",
+      "explorer": "https://explorer.testnet.arc.io/tx/0xdca674c47c4913cf6ce3ab82ad8e17f4e05dc7463bff786c2b105dcc9a2660a1",
+      "block": "79496437",
+      "gasUsed": "87940",
+      "events": [
+        "JobCompleted",
+        "PaymentReleased"
+      ]
+    },
+    {
+      "n": 12,
+      "label": "second complete is rejected (duplicate settlement)",
+      "role": "evaluator",
+      "fn": "complete",
+      "kind": "eth_call",
+      "outcome": "reverts: reverted with WrongStatus()",
+      "note": "eth_call only, no transaction sent"
+    },
+    {
+      "n": 13,
+      "label": "second fund is rejected",
+      "role": "client",
+      "fn": "fund",
+      "kind": "eth_call",
+      "outcome": "reverts: reverted with WrongStatus()",
+      "note": "eth_call only, no transaction sent"
+    },
+    {
+      "n": 14,
+      "label": "reject after completion is rejected",
+      "role": "evaluator",
+      "fn": "reject",
+      "kind": "eth_call",
+      "outcome": "reverts: reverted with WrongStatus()",
+      "note": "eth_call only, no transaction sent"
+    },
+    {
+      "n": 15,
+      "label": "claimRefund on a completed job is rejected",
+      "role": "client",
+      "fn": "claimRefund",
+      "kind": "eth_call",
+      "outcome": "reverts: reverted with WrongStatus()",
+      "note": "eth_call only, no transaction sent"
+    },
+    {
+      "n": 16,
+      "label": "createJob: ArcPilot live test 2: refund",
+      "role": "client",
+      "fn": "createJob",
+      "kind": "tx",
+      "outcome": "success",
+      "txHash": "0x110235a2ca3273c3e4aaff06c718765ca8477770cc5a3bc439f2ba2d135861be",
+      "explorer": "https://explorer.testnet.arc.io/tx/0x110235a2ca3273c3e4aaff06c718765ca8477770cc5a3bc439f2ba2d135861be",
+      "block": "79496448",
+      "gasUsed": "180552",
+      "events": [
+        "JobCreated"
+      ]
+    },
+    {
+      "n": 17,
+      "label": "setBudget 0.01 USDC (provider)",
+      "role": "provider",
+      "fn": "setBudget",
+      "kind": "tx",
+      "outcome": "success",
+      "txHash": "0xa24d5417199a9541048230934cd0cb2c1b85a62b12fff5f26f8cbdb4a0f2cc28",
+      "explorer": "https://explorer.testnet.arc.io/tx/0xa24d5417199a9541048230934cd0cb2c1b85a62b12fff5f26f8cbdb4a0f2cc28",
+      "block": "79496457",
+      "gasUsed": "82124",
+      "events": [
+        "BudgetSet"
+      ]
+    },
+    {
+      "n": 18,
+      "label": "approve USDC",
+      "role": "client",
+      "fn": "approve",
+      "kind": "tx",
+      "outcome": "success",
+      "txHash": "0xa73ab51fc3a4c2ef5efd0925a8fbb7a3cdcfa51c0060d5d806c3400470e24a03",
+      "explorer": "https://explorer.testnet.arc.io/tx/0xa73ab51fc3a4c2ef5efd0925a8fbb7a3cdcfa51c0060d5d806c3400470e24a03",
+      "block": "79496466",
+      "gasUsed": "55426",
+      "events": []
+    },
+    {
+      "n": 19,
+      "label": "fund",
+      "role": "client",
+      "fn": "fund",
+      "kind": "tx",
+      "outcome": "success",
+      "txHash": "0xde602dbd53a99510adbbbeac9a3a707fd023142a90b6c2c89b9112807cdabae2",
+      "explorer": "https://explorer.testnet.arc.io/tx/0xde602dbd53a99510adbbbeac9a3a707fd023142a90b6c2c89b9112807cdabae2",
+      "block": "79496476",
+      "gasUsed": "96084",
+      "events": [
+        "JobFunded"
+      ]
+    },
+    {
+      "n": 20,
+      "label": "claimRefund before expiry is rejected",
+      "role": "client",
+      "fn": "claimRefund",
+      "kind": "eth_call",
+      "outcome": "reverts: reverted with WrongStatus()",
+      "note": "eth_call only, no transaction sent"
+    },
+    {
+      "n": 21,
+      "label": "claimRefund by a third party after expiry",
+      "role": "evaluator",
+      "fn": "claimRefund",
+      "kind": "tx",
+      "outcome": "success",
+      "txHash": "0xbd4a47f5aeead1cfdc85b20d9d8a5625af6d32dd96d228b77be5ac28137ecd4f",
+      "explorer": "https://explorer.testnet.arc.io/tx/0xbd4a47f5aeead1cfdc85b20d9d8a5625af6d32dd96d228b77be5ac28137ecd4f",
+      "block": "79497298",
+      "gasUsed": "79220",
+      "events": [
+        "Refunded",
+        "JobExpired"
+      ]
+    },
+    {
+      "n": 22,
+      "label": "second claimRefund is rejected",
+      "role": "client",
+      "fn": "claimRefund",
+      "kind": "eth_call",
+      "outcome": "reverts: reverted with WrongStatus()",
+      "note": "eth_call only, no transaction sent"
+    },
+    {
+      "n": 23,
+      "label": "complete after refund is rejected",
+      "role": "evaluator",
+      "fn": "complete",
+      "kind": "eth_call",
+      "outcome": "reverts: reverted with WrongStatus()",
+      "note": "eth_call only, no transaction sent"
+    }
+  ],
+  "checks": [
+    {
+      "id": "J1-create",
+      "title": "createJob returned a job id and JobCreated",
+      "pass": true,
+      "detail": "job 197108"
+    },
+    {
+      "id": "J1-state-open",
+      "title": "new job is Open",
+      "pass": true,
+      "detail": "Open"
+    },
+    {
+      "id": "J1-setBudget-client",
+      "title": "setBudget by the client is rejected (reference: provider only)",
+      "pass": true,
+      "detail": "reverted with Unauthorized()"
+    },
+    {
+      "id": "J1-setBudget",
+      "title": "provider sets the budget",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "id": "J1-approve",
+      "title": "client approves the contract to pull 0.01 USDC",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "id": "J1-submit-unfunded",
+      "title": "submit before funding is rejected (budget is not zero)",
+      "pass": true,
+      "detail": "reverted with WrongStatus()"
+    },
+    {
+      "id": "J1-fund",
+      "title": "client funds the job",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "id": "J1-escrow",
+      "title": "escrow holds the budget after funding",
+      "pass": true,
+      "detail": "contract balance +10000"
+    },
+    {
+      "id": "J1-submit",
+      "title": "provider submits the deliverable commitment",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "id": "J1-complete-provider",
+      "title": "complete by the provider is rejected",
+      "pass": true,
+      "detail": "reverted with Unauthorized()"
+    },
+    {
+      "id": "J1-complete-client",
+      "title": "complete by the client is rejected",
+      "pass": true,
+      "detail": "reverted with Unauthorized()"
+    },
+    {
+      "id": "J1-complete-stranger",
+      "title": "complete by an unrelated address is rejected",
+      "pass": true,
+      "detail": "reverted with Unauthorized()"
+    },
+    {
+      "id": "J1-evaluate",
+      "title": "ArcPilot evaluator verdict is complete",
+      "pass": true,
+      "detail": "All 7 deterministic checks passed."
+    },
+    {
+      "id": "J1-complete",
+      "title": "evaluator completes the job",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "id": "J1-final-state",
+      "title": "final state is Completed",
+      "pass": true,
+      "detail": "Completed"
+    },
+    {
+      "id": "J1-payout",
+      "title": "provider received the full budget (fees are 0 on this deployment)",
+      "pass": true,
+      "detail": "provider +10000 (budget 10000)"
+    },
+    {
+      "id": "J1-escrow-empty",
+      "title": "escrow released",
+      "pass": true,
+      "detail": "contract delta 0"
+    },
+    {
+      "id": "J1-events",
+      "title": "JobCreated, BudgetSet, JobFunded, JobSubmitted, JobCompleted and PaymentReleased were emitted",
+      "pass": true,
+      "detail": "JobCreated, BudgetSet, JobFunded, JobSubmitted, JobCompleted, PaymentReleased"
+    },
+    {
+      "id": "J1-dup-complete",
+      "title": "second complete is rejected (duplicate settlement)",
+      "pass": true,
+      "detail": "reverted with WrongStatus()"
+    },
+    {
+      "id": "J1-dup-fund",
+      "title": "second fund is rejected",
+      "pass": true,
+      "detail": "reverted with WrongStatus()"
+    },
+    {
+      "id": "J1-reject-after",
+      "title": "reject after completion is rejected",
+      "pass": true,
+      "detail": "reverted with WrongStatus()"
+    },
+    {
+      "id": "J1-refund-after",
+      "title": "claimRefund on a completed job is rejected",
+      "pass": true,
+      "detail": "reverted with WrongStatus()"
+    },
+    {
+      "id": "J1-signature",
+      "title": "evidence signature verifies and the signer is the job evaluator",
+      "pass": true,
+      "detail": "0x55DE1D1fFB96dF7bC1A83fe8118D54792b94e16d"
+    },
+    {
+      "id": "J1-bind-chain",
+      "title": "evidence vs chain: Chain",
+      "pass": true,
+      "detail": "pass: Both say chain 5042002."
+    },
+    {
+      "id": "J1-bind-contract",
+      "title": "evidence vs chain: Contract",
+      "pass": true,
+      "detail": "pass: Same contract address."
+    },
+    {
+      "id": "J1-bind-job",
+      "title": "evidence vs chain: Job ID",
+      "pass": true,
+      "detail": "pass: Both say job 197108."
+    },
+    {
+      "id": "J1-bind-state",
+      "title": "evidence vs chain: Verdict vs job state",
+      "pass": true,
+      "detail": "pass: The bundle says complete and the job is Completed."
+    },
+    {
+      "id": "J1-bind-deliverable",
+      "title": "evidence vs chain: Deliverable commitment",
+      "pass": true,
+      "detail": "pass: The onchain commitment equals the bundle deliverable SHA-256."
+    },
+    {
+      "id": "J1-bind-reason",
+      "title": "evidence vs chain: Recorded reason",
+      "pass": true,
+      "detail": "pass: The reason stored onchain equals the bundle suggestedReason."
+    },
+    {
+      "id": "J1-bind-signature",
+      "title": "evidence vs chain: Evaluator signature",
+      "pass": true,
+      "detail": "pass: Signed by the key of the evaluator address on this job."
+    },
+    {
+      "id": "J2-setBudget",
+      "title": "provider sets the budget",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "id": "J2-approve",
+      "title": "client approves",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "id": "J2-fund",
+      "title": "client funds the job",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "id": "J2-escrow",
+      "title": "client paid the budget into escrow",
+      "pass": false,
+      "detail": "client -18301"
+    },
+    {
+      "id": "J2-refund-early",
+      "title": "claimRefund before expiry is rejected",
+      "pass": true,
+      "detail": "reverted with WrongStatus()"
+    },
+    {
+      "id": "J2-refund",
+      "title": "anyone can claim the refund after expiry",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "id": "J2-final-state",
+      "title": "final state is Expired",
+      "pass": true,
+      "detail": "Expired"
+    },
+    {
+      "id": "J2-refund-amount",
+      "title": "client got the budget back",
+      "pass": false,
+      "detail": "client delta -8301"
+    },
+    {
+      "id": "J2-events",
+      "title": "Refunded was emitted",
+      "pass": true,
+      "detail": "Refunded"
+    },
+    {
+      "id": "J2-dup-refund",
+      "title": "second claimRefund is rejected",
+      "pass": true,
+      "detail": "reverted with WrongStatus()"
+    },
+    {
+      "id": "J2-complete-after",
+      "title": "complete after refund is rejected",
+      "pass": true,
+      "detail": "reverted with WrongStatus()"
+    }
+  ],
+  "passed": 39,
+  "total": 41
+}

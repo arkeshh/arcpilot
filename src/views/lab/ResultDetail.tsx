@@ -27,11 +27,11 @@ export default function ResultDetail({ test, result, onRun, onEdit, onDuplicate,
     <div className="card p-4 grid gap-4 content-start">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
-          <h2 className="display text-xl font-semibold">{test.name}</h2>
+          <h2 className="display text-lg font-semibold">{test.name}</h2>
           <p className="text-sm text-muted mt-1 text-pretty">{test.description || 'No description.'}</p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <button className="btn btn-sm btn-primary" onClick={onRun}><Play size={14} /> Run</button>
+          <button className="btn btn-sm btn-primary" onClick={onRun}><Play size={14} /> Run scenario</button>
           <button className="btn btn-sm" onClick={onEdit} disabled={test.builtin}><Pencil size={14} /> Edit</button>
           <button className="btn btn-sm" onClick={onDuplicate}><Copy size={14} /> Duplicate</button>
           {onDelete && <button className="btn btn-sm" aria-label="Delete test" onClick={onDelete}><Trash2 size={14} /></button>}

@@ -16,3 +16,5 @@ export { buildEvidence, verifyEvidence, compareEvidence, evidenceReport, compute
 export type { SignatureReport, BindingCheck, BindingStatus, ChainJobFacts, VerificationReport } from './evidence'
 export { suiteStats, compareRuns, toJUnit, toMarkdown, diffConfigs } from './reports'
 export { CONFORMANCE_CASES, runConformance, runConformanceCase, runConfigConformance, buildJob } from './conformance'
+export { ADVERSARIAL_SCENARIOS, VALID_HASH } from './adversarial'
+export { describeConfig, describeRule } from './describe'

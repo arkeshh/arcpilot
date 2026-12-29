@@ -1,8 +1,9 @@
 import { useSyncExternalStore } from 'react'
 import { encodeFunctionData, isAddress } from 'viem'
-import { fetchJob, fetchJobEvents, makeClient, shortError, type EventScan, type OnchainJob } from '@/chain/erc8183'
+import { fetchJob, fetchJobEvents, inspectDeployment, makeClient, shortError, type DeploymentInfo, type EventScan, type OnchainJob } from '@/chain/erc8183'
+import { rpcFor } from '@/chain/rpc'
 import { getChain } from '@/onchain-facts'
-import { actions } from '@/store/store'
+import { actions, getState } from '@/store/store'
 
 /**
  * Shared, non-persistent lookup session so the Job Inspector and the Conformance tester work on the same job.
@@ -30,12 +31,14 @@ export interface LookupSession {
   rpcUrl?: string
   chainId?: number
   paymentToken?: string
+  /** Which code answers at the contract address and which ABI it exposes (read-only). */
+  deployment?: DeploymentInfo
   /** The contract and job ID that produced `job`, kept apart from the editable form so later edits cannot mislabel the result. */
   looked?: { contract: string; jobId: string }
 }
 
 let session: LookupSession = {
-  form: { chainId: ARC_TESTNET_ID, customRpc: '', contract: '', jobId: '', lookback: '50000' },
+  form: { chainId: ARC_TESTNET_ID, customRpc: '', contract: '', jobId: '', lookback: String(getState().settings.eventLookback) },
   status: 'idle',
   progress: '',
 }
@@ -67,8 +70,8 @@ export function resolveRpc(form: LookupForm): { url?: string; error?: string } {
       return { error: 'Enter a valid RPC URL.' }
     }
   }
-  const chain = getChain(form.chainId)
-  return chain?.rpcUrls[0] ? { url: chain.rpcUrls[0] } : { error: 'No RPC URL is registered for this network.' }
+  const url = rpcFor(form.chainId)
+  return url ? { url } : { error: 'No RPC URL is registered for this network.' }
 }
 
 export async function runLookup() {
@@ -78,7 +81,7 @@ export async function runLookup() {
   const rpc = resolveRpc(form)
   if (!rpc.url) return set({ status: 'error', error: rpc.error, job: undefined, scan: undefined })
 
-  set({ status: 'loading', progress: 'Connecting to RPC…', error: undefined, job: undefined, scan: undefined, looked: undefined })
+  set({ status: 'loading', progress: 'Connecting to RPC…', error: undefined, job: undefined, scan: undefined, looked: undefined, deployment: undefined })
   try {
     const client = makeClient(rpc.url)
     const chainId = await client.getChainId()
@@ -95,7 +98,13 @@ export async function runLookup() {
     } catch {
       /* paymentToken() is optional */
     }
-    set({ job, chainId, rpcUrl: rpc.url, paymentToken, progress: 'Scanning recent blocks for events…' })
+    let deployment: DeploymentInfo | undefined
+    try {
+      deployment = await inspectDeployment(client, contract)
+    } catch {
+      /* the deployment check is informational; the job itself was read */
+    }
+    set({ job, chainId, rpcUrl: rpc.url, paymentToken, deployment, progress: 'Scanning recent blocks for events…' })
     const lookback = BigInt(/^\d+$/.test(form.lookback) ? form.lookback : '50000')
     const scan = await fetchJobEvents(client, contract, jobId, {
       lookback,

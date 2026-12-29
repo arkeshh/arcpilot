@@ -17,7 +17,10 @@
     "cli": "bun run ./cli/arcpilot.ts",
     "qa:fork": "bun run scripts/qa/fork-conformance.ts",
     "qa:testnet": "bun run scripts/qa/testnet-verify.ts",
-    "qa:e2e": "node scripts/qa/e2e.mjs"
+    "qa:e2e": "node scripts/qa/e2e.mjs",
+    "qa:live": "bun run scripts/qa/testnet-live.ts",
+    "qa:fees": "bun run scripts/qa/fork-fees.ts",
+    "mcp": "bun run ./mcp/arcpilot-mcp.ts"
   },
   "dependencies": {
     "@circle-fin/adapter-viem-v2": "^1.19.2",

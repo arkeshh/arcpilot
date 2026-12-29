@@ -1,0 +1,10 @@
+# ArcPilot
+
+> An independent, open-source developer workbench for testing ERC-8183 job evaluators and inspecting jobs on Arc Testnet. Not affiliated with Arc or Circle. Built with Arc Studio. The app is a JavaScript single-page app; the pages below are readable without JavaScript.
+
+- [About (static HTML)](/about.html): what it does, what was verified, and its limits
+- [Project summary (plain text)](https://raw.githubusercontent.com/arkeshh/arcpilot/main/docs/PROJECT-SUMMARY.md)
+- [README](https://raw.githubusercontent.com/arkeshh/arcpilot/main/README.md)
+- [Known limitations](https://raw.githubusercontent.com/arkeshh/arcpilot/main/docs/KNOWN-LIMITATIONS.md)
+- [Live testnet report](https://raw.githubusercontent.com/arkeshh/arcpilot/main/docs/qa/TESTNET-LIVE-REPORT.md)
+- [Source code](https://github.com/arkeshh/arcpilot)

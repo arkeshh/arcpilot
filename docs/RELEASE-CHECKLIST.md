@@ -61,3 +61,9 @@ Legend: [x] done and evidenced, [ ] not done. Nothing is ticked without a result
 ## Decision
 
 The code is ready for a public **read-only testnet demo** once a host is connected. It is not ready to be described as verified end to end on testnet, because live transactions were not run.
+
+## 2026-12-29: published state
+
+- [x] Pushed to https://github.com/arkeshh/arcpilot (commit `95b9352`). A clean clone of that commit installs with `--frozen-lockfile`, passes `bun run check` and all 133 tests, builds, answers a ping from the MCP server and runs the CLI.
+- [x] Vercel demo redeployed with the current interface. Checked in a real browser against the live URL: the Scenario Lab runs the 12 standard and the 33 adversarial scenarios with none failing, the Overview reads the live Arc Testnet block, and there were no page errors. The full 95-check suite was run on the local build, not on the deployed copy.
+- [ ] No `LICENSE` file yet (decision deferred), so the code is "all rights reserved" by default.

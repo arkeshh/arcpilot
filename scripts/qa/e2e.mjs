@@ -155,6 +155,11 @@ await check('F13a', 'Lab: with a changed evaluator the same scenarios fail (resu
   await page.waitForFunction(() => /Finished: \d+ passed, [1-9]\d* failed/.test(document.body.innerText), null, { timeout: 20000 })
   return `${await page.getByText(/^Failed ·/).count()} of 12 scenarios failing with the changed evaluator`
 })
+await check('F13c', 'Lab: a failing scenario opens the Failure debugger, built from the real result', async () => {
+  await page.locator('button', { hasText: /^.*Failed ·/ }).first().click()
+  await seen('Failure debugger')
+  await seen('The rule says:')
+})
 await check('F13b', 'Lab: switching back to the sample evaluator makes all scenarios pass again', async () => {
   await page.getByLabel('Evaluator under test').selectOption({ label: 'API Research Report (sample) (v1)' })
   await btn('Run suite').click()
@@ -429,6 +434,32 @@ await check('F37', 'Evaluator Studio: the plain-English list states the enforced
   await seen('at least 3 items')
   await seen('Items are counted, not read')
 })
+await check('F38', 'Overview: Load demo workspace asks first, then adds a real run, a baseline and an evidence bundle', async () => {
+  await nav('Overview')
+  await page.getByRole('button', { name: /Load demo workspace/ }).click()
+  const dlg = page.getByRole('alertdialog')
+  await dlg.waitFor()
+  ok(/SAMPLE data/.test(await dlg.innerText()), 'the dialog must say the data is SAMPLE')
+  await dlg.getByRole('button', { name: 'Load demo' }).click()
+  await seen('Demo loaded', 20000)
+  await nav('Regression History')
+  await seen('BASELINE', 10000).catch(() => seen('Baseline', 5000))
+})
+await check('F39', 'Studio: Coverage, Compare and Registry tabs render for the active evaluator', async () => {
+  await nav('Evaluator Studio')
+  for (const [tab, marker] of [['Coverage', 'Rule types used'], ['Compare', 'Evaluator A'], ['Registry', 'What the registry is for']]) {
+    await page.getByRole('tab', { name: tab }).click()
+    await seen(marker)
+  }
+})
+await check('F40', 'Deployment Lab and History open without a wallet, explain why deploy is disabled, and the history starts empty', async () => {
+  await nav('Contract Deployment Lab')
+  await seen('Testnet only, never automatic')
+  await seen('Connect a wallet.')
+  ok(await btn('Review and deploy').isDisabled(), 'deploy must be disabled without a wallet')
+  await nav('Deployment History')
+  await seen('No deployments yet')
+})
 await check('F33', 'Sidebar collapses to icons, remembers it, and expands again', async () => {
   await go('dashboard')
   const side = page.locator('aside[aria-label="Primary"]')
@@ -443,7 +474,7 @@ await check('F33', 'Sidebar collapses to icons, remembers it, and expands again'
 })
 
 // ---------- Layout matrix ----------
-const VIEWS = ['dashboard', 'studio', 'lab', 'inspector', 'conformance', 'evidence', 'reports', 'docs', 'settings']
+const VIEWS = ['dashboard', 'studio', 'lab', 'inspector', 'conformance', 'evidence', 'reports', 'deploy', 'deployments', 'docs', 'settings']
 const VPS = [['mobile', 375, 812], ['tablet', 768, 1024], ['desktop', 1440, 900]]
 for (const theme of ['dark', 'light']) {
   const cur = await page.evaluate(() => document.documentElement.dataset.theme)

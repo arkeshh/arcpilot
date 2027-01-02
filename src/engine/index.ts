@@ -18,3 +18,5 @@ export { suiteStats, compareRuns, toJUnit, toMarkdown, diffConfigs } from './rep
 export { CONFORMANCE_CASES, runConformance, runConformanceCase, runConfigConformance, buildJob } from './conformance'
 export { ADVERSARIAL_SCENARIOS, VALID_HASH } from './adversarial'
 export { describeConfig, describeRule } from './describe'
+export { CANON_MAX_BYTES, CANON_MAX_DEPTH, CANON_VERSION, CanonError, canonicalConfigHash, canonicalJson, canonicalMetadataHash, configProjection, evaluatorSalt, metadataProjection } from './canonical'
+export type { CanonicalHash } from './canonical'

@@ -20,7 +20,10 @@
     "qa:e2e": "node scripts/qa/e2e.mjs",
     "qa:live": "bun run scripts/qa/testnet-live.ts",
     "qa:fees": "bun run scripts/qa/fork-fees.ts",
-    "mcp": "bun run ./mcp/arcpilot-mcp.ts"
+    "mcp": "bun run ./mcp/arcpilot-mcp.ts",
+    "qa:registry": "bun run scripts/qa/registry-fork.ts",
+    "build:registry-artifact": "forge build && bun run scripts/build-registry-artifact.ts",
+    "qa:deploy": "node scripts/qa/e2e-deploy.mjs"
   },
   "dependencies": {
     "@circle-fin/adapter-viem-v2": "^1.19.2",

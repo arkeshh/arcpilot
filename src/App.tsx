@@ -18,6 +18,8 @@ import EvidenceExplorer from '@/views/evidence/EvidenceExplorer'
 import Reports from '@/views/reports/Reports'
 import Docs from '@/views/docs/Docs'
 import SettingsPage from '@/views/settings/Settings'
+import DeploymentLab from '@/views/deploy/DeploymentLab'
+import DeploymentHistory from '@/views/deploy/DeploymentHistory'
 
 function ViewSwitch({ view }: { view: View }) {
   switch (view) {
@@ -29,6 +31,8 @@ function ViewSwitch({ view }: { view: View }) {
     case 'evidence': return <EvidenceExplorer />
     case 'reports': return <Reports />
     case 'docs': return <Docs />
+    case 'deploy': return <DeploymentLab />
+    case 'deployments': return <DeploymentHistory />
     case 'settings': return <SettingsPage />
   }
 }

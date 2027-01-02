@@ -1,7 +1,18 @@
 {
-  "generatedAt": "2026-12-27T14:38:49.149Z",
+  "generatedAt": "2027-01-02T10:17:53.812Z",
   "base": "http://127.0.0.1:4173",
   "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 429 ()",
+    "Failed to load resource: the server responded with a status of 429 ()",
+    "Failed to load resource: the server responded with a status of 429 ()",
+    "Failed to load resource: the server responded with a status of 429 ()",
+    "Failed to load resource: the server responded with a status of 429 ()",
+    "Failed to load resource: the server responded with a status of 429 ()",
+    "Failed to load resource: the server responded with a status of 429 ()",
+    "Failed to load resource: the server responded with a status of 429 ()",
+    "Failed to load resource: the server responded with a status of 429 ()",
+    "Failed to load resource: the server responded with a status of 429 ()",
+    "Failed to load resource: the server responded with a status of 429 ()",
     "Failed to load resource: the server responded with a status of 429 ()",
     "Failed to load resource: the server responded with a status of 429 ()",
     "Failed to load resource: the server responded with a status of 429 ()",
@@ -123,36 +134,36 @@
       "id": "F01",
       "title": "Dashboard renders with quick actions and sample labelling",
       "status": "PASS",
-      "note": "Arc Testnet connected · block 79545975",
-      "ms": 403
+      "note": "Arc Testnet connected · block 80551006",
+      "ms": 411
     },
     {
       "id": "F02",
       "title": "Sidebar navigation reaches all 9 pages",
       "status": "PASS",
       "note": "",
-      "ms": 428
+      "ms": 455
     },
     {
       "id": "F03",
       "title": "Studio: duplicate evaluator creates an editable copy",
       "status": "PASS",
       "note": "",
-      "ms": 113
+      "ms": 117
     },
     {
       "id": "F04",
       "title": "Studio: all 10 rule types can be added and render a form",
       "status": "PASS",
       "note": "",
-      "ms": 713
+      "ms": 719
     },
     {
       "id": "F05",
       "title": "Studio: preview validates the draft and Save creates version 2",
       "status": "PASS",
       "note": "",
-      "ms": 128
+      "ms": 104
     },
     {
       "id": "F06",
@@ -166,140 +177,147 @@
       "title": "Studio: quick evaluation of the sample evaluator returns a verdict",
       "status": "PASS",
       "note": "",
-      "ms": 150
+      "ms": 166
     },
     {
       "id": "F08",
       "title": "Studio: export downloads valid evaluator JSON",
       "status": "PASS",
       "note": "",
-      "ms": 40
+      "ms": 39
     },
     {
       "id": "F09",
       "title": "Studio: invalid import is rejected, valid import adds an evaluator",
       "status": "PASS",
       "note": "",
-      "ms": 267
+      "ms": 305
     },
     {
       "id": "F10",
       "title": "Studio: blank evaluator can be created and deleted",
       "status": "PASS",
       "note": "",
-      "ms": 459
+      "ms": 466
     },
     {
       "id": "F11",
       "title": "Lab: all 12 scenarios execute and pass for the sample evaluator",
       "status": "PASS",
       "note": "",
-      "ms": 255
+      "ms": 303
     },
     {
       "id": "F12",
       "title": "Lab: a failing scenario shows per-rule results and the failure reason",
       "status": "PASS",
       "note": "",
-      "ms": 61
+      "ms": 52
     },
     {
       "id": "F13a",
       "title": "Lab: with a changed evaluator the same scenarios fail (results are computed, not fixed)",
       "status": "PASS",
       "note": "7 of 12 scenarios failing with the changed evaluator",
-      "ms": 94
+      "ms": 114
+    },
+    {
+      "id": "F13c",
+      "title": "Lab: a failing scenario opens the Failure debugger, built from the real result",
+      "status": "PASS",
+      "note": "",
+      "ms": 58
     },
     {
       "id": "F13b",
       "title": "Lab: switching back to the sample evaluator makes all scenarios pass again",
       "status": "PASS",
       "note": "",
-      "ms": 64
+      "ms": 96
     },
     {
       "id": "F14",
       "title": "Lab: custom test create, edit, duplicate, delete",
       "status": "PASS",
       "note": "",
-      "ms": 675
+      "ms": 664
     },
     {
       "id": "F15",
       "title": "Lab: JSON, JUnit and Markdown exports",
       "status": "PASS",
       "note": "",
-      "ms": 139
+      "ms": 174
     },
     {
       "id": "F16",
       "title": "Evidence: generate from a result, verify, export",
       "status": "PASS",
       "note": "",
-      "ms": 237
+      "ms": 268
     },
     {
       "id": "F17",
       "title": "Evidence: tampered import is flagged, schema-invalid import is rejected",
       "status": "PASS",
       "note": "",
-      "ms": 244
+      "ms": 229
     },
     {
       "id": "F18",
       "title": "Evidence: untampered re-import verifies and deliverable check detects a mismatch",
       "status": "PASS",
       "note": "",
-      "ms": 157
+      "ms": 216
     },
     {
       "id": "F19",
       "title": "Reports: run suite, set baseline, regression appears after the evaluator changes",
       "status": "PASS",
       "note": "8 regression(s)",
-      "ms": 523
+      "ms": 470
     },
     {
       "id": "F20",
       "title": "Conformance: matrix passes, filters and custom case work",
       "status": "PASS",
       "note": "",
-      "ms": 435
+      "ms": 456
     },
     {
       "id": "F21",
       "title": "Conformance: on-chain tab asks for an inspected job first",
       "status": "PASS",
       "note": "",
-      "ms": 39
+      "ms": 47
     },
     {
       "id": "F22",
       "title": "Inspector: input validation errors",
       "status": "PASS",
       "note": "",
-      "ms": 134
+      "ms": 167
     },
     {
       "id": "F23",
       "title": "Inspector: nonexistent job and wrong contract are reported clearly",
       "status": "PASS",
       "note": "",
-      "ms": 460
+      "ms": 584
     },
     {
       "id": "F24",
       "title": "Inspector: reads a real job and its events from Arc Testnet",
       "status": "PASS",
       "note": "",
-      "ms": 27250
+      "ms": 34364
     },
     {
       "id": "F25",
       "title": "Conformance: on-chain probes run against the real contract (eth_call only)",
       "status": "PASS",
       "note": "28 rows, MODEL AND CONTRACT AGREE, 2 attempt(s)",
-      "ms": 67702
+      "ms": 67946
     },
     {
       "id": "F25b",
@@ -313,399 +331,490 @@
       "title": "Conformance: the Arc reference profile passes every case it is checked against",
       "status": "PASS",
       "note": "",
-      "ms": 152
+      "ms": 169
     },
     {
       "id": "F30",
       "title": "Evidence: signature panel and comparison with the inspected onchain job",
       "status": "PASS",
       "note": "",
-      "ms": 190
+      "ms": 200
     },
     {
       "id": "F26",
       "title": "Theme toggle switches dark and light",
       "status": "PASS",
       "note": "",
-      "ms": 86
+      "ms": 92
     },
     {
       "id": "F27",
       "title": "Data persists across a reload",
       "status": "PASS",
       "note": "",
-      "ms": 193
+      "ms": 228
     },
     {
       "id": "F28",
       "title": "Docs: all topics render, search finds text, and the known-gaps table lists 8 differences",
       "status": "PASS",
       "note": "",
-      "ms": 450
+      "ms": 603
     },
     {
       "id": "F31",
       "title": "Command palette: Ctrl+K opens it, search finds a scenario, Enter opens it, Escape closes it",
       "status": "PASS",
       "note": "",
-      "ms": 214
+      "ms": 266
     },
     {
       "id": "F32",
       "title": "Settings: rename workspace, backup downloads valid JSON, destructive actions ask first",
       "status": "PASS",
       "note": "",
-      "ms": 343
+      "ms": 354
     },
     {
       "id": "F34",
       "title": "Conformance matrix: upgrade check reads the proxy and reports the implementation is unchanged",
       "status": "PASS",
       "note": "",
-      "ms": 157
+      "ms": 179
     },
     {
       "id": "F35",
       "title": "Settings: a custom RPC must be https, and can be reset",
       "status": "PASS",
       "note": "",
-      "ms": 90
+      "ms": 87
     },
     {
       "id": "F36",
       "title": "Scenario Lab: all 33 adversarial scenarios run through the real evaluator and behave as documented",
       "status": "PASS",
       "note": "",
-      "ms": 206
+      "ms": 225
     },
     {
       "id": "F37",
       "title": "Evaluator Studio: the plain-English list states the enforced rules",
       "status": "PASS",
       "note": "",
-      "ms": 67
+      "ms": 66
+    },
+    {
+      "id": "F38",
+      "title": "Overview: Load demo workspace asks first, then adds a real run, a baseline and an evidence bundle",
+      "status": "PASS",
+      "note": "",
+      "ms": 257
+    },
+    {
+      "id": "F39",
+      "title": "Studio: Coverage, Compare and Registry tabs render for the active evaluator",
+      "status": "PASS",
+      "note": "",
+      "ms": 203
+    },
+    {
+      "id": "F40",
+      "title": "Deployment Lab and History open without a wallet, explain why deploy is disabled, and the history starts empty",
+      "status": "PASS",
+      "note": "",
+      "ms": 144
     },
     {
       "id": "F33",
       "title": "Sidebar collapses to icons, remembers it, and expands again",
       "status": "PASS",
       "note": "",
-      "ms": 418
+      "ms": 459
     },
     {
       "id": "L-dark-mobile-dashboard",
       "title": "Layout dark mobile dashboard: no horizontal page overflow",
       "status": "PASS",
       "note": "",
-      "ms": 234
+      "ms": 299
     },
     {
       "id": "L-dark-mobile-studio",
       "title": "Layout dark mobile studio: no horizontal page overflow",
       "status": "PASS",
       "note": "",
-      "ms": 269
+      "ms": 244
     },
     {
       "id": "L-dark-mobile-lab",
       "title": "Layout dark mobile lab: no horizontal page overflow",
       "status": "PASS",
       "note": "",
-      "ms": 279
+      "ms": 255
     },
     {
       "id": "L-dark-mobile-inspector",
       "title": "Layout dark mobile inspector: no horizontal page overflow",
       "status": "PASS",
       "note": "",
-      "ms": 209
+      "ms": 223
     },
     {
       "id": "L-dark-mobile-conformance",
       "title": "Layout dark mobile conformance: no horizontal page overflow",
       "status": "PASS",
       "note": "",
-      "ms": 219
+      "ms": 234
     },
     {
       "id": "L-dark-mobile-evidence",
       "title": "Layout dark mobile evidence: no horizontal page overflow",
       "status": "PASS",
       "note": "",
-      "ms": 223
+      "ms": 242
     },
     {
       "id": "L-dark-mobile-reports",
       "title": "Layout dark mobile reports: no horizontal page overflow",
       "status": "PASS",
       "note": "",
-      "ms": 221
+      "ms": 232
+    },
+    {
+      "id": "L-dark-mobile-deploy",
+      "title": "Layout dark mobile deploy: no horizontal page overflow",
+      "status": "PASS",
+      "note": "",
+      "ms": 264
+    },
+    {
+      "id": "L-dark-mobile-deployments",
+      "title": "Layout dark mobile deployments: no horizontal page overflow",
+      "status": "PASS",
+      "note": "",
+      "ms": 250
     },
     {
       "id": "L-dark-mobile-docs",
       "title": "Layout dark mobile docs: no horizontal page overflow",
       "status": "PASS",
       "note": "",
-      "ms": 221
+      "ms": 251
     },
     {
       "id": "L-dark-mobile-settings",
       "title": "Layout dark mobile settings: no horizontal page overflow",
       "status": "PASS",
       "note": "",
-      "ms": 226
+      "ms": 244
     },
     {
       "id": "L-dark-tablet-dashboard",
       "title": "Layout dark tablet dashboard: no horizontal page overflow",
       "status": "PASS",
       "note": "",
-      "ms": 249
+      "ms": 256
     },
     {
       "id": "L-dark-tablet-studio",
       "title": "Layout dark tablet studio: no horizontal page overflow",
       "status": "PASS",
       "note": "",
-      "ms": 232
+      "ms": 246
     },
     {
       "id": "L-dark-tablet-lab",
       "title": "Layout dark tablet lab: no horizontal page overflow",
       "status": "PASS",
       "note": "",
-      "ms": 254
+      "ms": 280
     },
     {
       "id": "L-dark-tablet-inspector",
       "title": "Layout dark tablet inspector: no horizontal page overflow",
       "status": "PASS",
       "note": "",
-      "ms": 231
+      "ms": 226
     },
     {
       "id": "L-dark-tablet-conformance",
       "title": "Layout dark tablet conformance: no horizontal page overflow",
       "status": "PASS",
       "note": "",
-      "ms": 222
+      "ms": 263
     },
     {
       "id": "L-dark-tablet-evidence",
       "title": "Layout dark tablet evidence: no horizontal page overflow",
       "status": "PASS",
       "note": "",
-      "ms": 218
+      "ms": 294
     },
     {
       "id": "L-dark-tablet-reports",
       "title": "Layout dark tablet reports: no horizontal page overflow",
       "status": "PASS",
       "note": "",
-      "ms": 229
+      "ms": 269
+    },
+    {
+      "id": "L-dark-tablet-deploy",
+      "title": "Layout dark tablet deploy: no horizontal page overflow",
+      "status": "PASS",
+      "note": "",
+      "ms": 257
+    },
+    {
+      "id": "L-dark-tablet-deployments",
+      "title": "Layout dark tablet deployments: no horizontal page overflow",
+      "status": "PASS",
+      "note": "",
+      "ms": 226
     },
     {
       "id": "L-dark-tablet-docs",
       "title": "Layout dark tablet docs: no horizontal page overflow",
       "status": "PASS",
       "note": "",
-      "ms": 228
+      "ms": 238
     },
     {
       "id": "L-dark-tablet-settings",
       "title": "Layout dark tablet settings: no horizontal page overflow",
       "status": "PASS",
       "note": "",
-      "ms": 205
+      "ms": 234
     },
     {
       "id": "L-dark-desktop-dashboard",
       "title": "Layout dark desktop dashboard: no horizontal page overflow",
       "status": "PASS",
       "note": "",
-      "ms": 251
+      "ms": 297
     },
     {
       "id": "L-dark-desktop-studio",
       "title": "Layout dark desktop studio: no horizontal page overflow",
       "status": "PASS",
       "note": "",
-      "ms": 239
+      "ms": 251
     },
     {
       "id": "L-dark-desktop-lab",
       "title": "Layout dark desktop lab: no horizontal page overflow",
       "status": "PASS",
       "note": "",
-      "ms": 258
+      "ms": 298
     },
     {
       "id": "L-dark-desktop-inspector",
       "title": "Layout dark desktop inspector: no horizontal page overflow",
       "status": "PASS",
       "note": "",
-      "ms": 212
+      "ms": 223
     },
     {
       "id": "L-dark-desktop-conformance",
       "title": "Layout dark desktop conformance: no horizontal page overflow",
       "status": "PASS",
       "note": "",
-      "ms": 223
+      "ms": 261
     },
     {
       "id": "L-dark-desktop-evidence",
       "title": "Layout dark desktop evidence: no horizontal page overflow",
       "status": "PASS",
       "note": "",
-      "ms": 245
+      "ms": 274
     },
     {
       "id": "L-dark-desktop-reports",
       "title": "Layout dark desktop reports: no horizontal page overflow",
       "status": "PASS",
       "note": "",
-      "ms": 231
+      "ms": 237
+    },
+    {
+      "id": "L-dark-desktop-deploy",
+      "title": "Layout dark desktop deploy: no horizontal page overflow",
+      "status": "PASS",
+      "note": "",
+      "ms": 249
+    },
+    {
+      "id": "L-dark-desktop-deployments",
+      "title": "Layout dark desktop deployments: no horizontal page overflow",
+      "status": "PASS",
+      "note": "",
+      "ms": 254
     },
     {
       "id": "L-dark-desktop-docs",
       "title": "Layout dark desktop docs: no horizontal page overflow",
       "status": "PASS",
       "note": "",
-      "ms": 269
+      "ms": 235
     },
     {
       "id": "L-dark-desktop-settings",
       "title": "Layout dark desktop settings: no horizontal page overflow",
       "status": "PASS",
       "note": "",
-      "ms": 249
+      "ms": 241
     },
     {
       "id": "L-light-mobile-dashboard",
       "title": "Layout light mobile dashboard: no horizontal page overflow",
       "status": "PASS",
       "note": "",
-      "ms": 251
+      "ms": 236
     },
     {
       "id": "L-light-mobile-studio",
       "title": "Layout light mobile studio: no horizontal page overflow",
       "status": "PASS",
       "note": "",
-      "ms": 223
+      "ms": 258
     },
     {
       "id": "L-light-mobile-lab",
       "title": "Layout light mobile lab: no horizontal page overflow",
       "status": "PASS",
       "note": "",
-      "ms": 277
+      "ms": 240
     },
     {
       "id": "L-light-mobile-inspector",
       "title": "Layout light mobile inspector: no horizontal page overflow",
       "status": "PASS",
       "note": "",
-      "ms": 211
+      "ms": 230
     },
     {
       "id": "L-light-mobile-conformance",
       "title": "Layout light mobile conformance: no horizontal page overflow",
       "status": "PASS",
       "note": "",
-      "ms": 220
+      "ms": 252
     },
     {
       "id": "L-light-mobile-evidence",
       "title": "Layout light mobile evidence: no horizontal page overflow",
       "status": "PASS",
       "note": "",
-      "ms": 229
+      "ms": 267
     },
     {
       "id": "L-light-mobile-reports",
       "title": "Layout light mobile reports: no horizontal page overflow",
       "status": "PASS",
       "note": "",
-      "ms": 225
+      "ms": 249
+    },
+    {
+      "id": "L-light-mobile-deploy",
+      "title": "Layout light mobile deploy: no horizontal page overflow",
+      "status": "PASS",
+      "note": "",
+      "ms": 262
+    },
+    {
+      "id": "L-light-mobile-deployments",
+      "title": "Layout light mobile deployments: no horizontal page overflow",
+      "status": "PASS",
+      "note": "",
+      "ms": 244
     },
     {
       "id": "L-light-mobile-docs",
       "title": "Layout light mobile docs: no horizontal page overflow",
       "status": "PASS",
       "note": "",
-      "ms": 220
+      "ms": 236
     },
     {
       "id": "L-light-mobile-settings",
       "title": "Layout light mobile settings: no horizontal page overflow",
       "status": "PASS",
       "note": "",
-      "ms": 225
+      "ms": 224
     },
     {
       "id": "L-light-tablet-dashboard",
       "title": "Layout light tablet dashboard: no horizontal page overflow",
       "status": "PASS",
       "note": "",
-      "ms": 256
+      "ms": 280
     },
     {
       "id": "L-light-tablet-studio",
       "title": "Layout light tablet studio: no horizontal page overflow",
       "status": "PASS",
       "note": "",
-      "ms": 231
+      "ms": 255
     },
     {
       "id": "L-light-tablet-lab",
       "title": "Layout light tablet lab: no horizontal page overflow",
       "status": "PASS",
       "note": "",
-      "ms": 254
+      "ms": 273
     },
     {
       "id": "L-light-tablet-inspector",
       "title": "Layout light tablet inspector: no horizontal page overflow",
       "status": "PASS",
       "note": "",
-      "ms": 231
+      "ms": 225
     },
     {
       "id": "L-light-tablet-conformance",
       "title": "Layout light tablet conformance: no horizontal page overflow",
       "status": "PASS",
       "note": "",
-      "ms": 213
+      "ms": 251
     },
     {
       "id": "L-light-tablet-evidence",
       "title": "Layout light tablet evidence: no horizontal page overflow",
       "status": "PASS",
       "note": "",
-      "ms": 218
+      "ms": 255
     },
     {
       "id": "L-light-tablet-reports",
       "title": "Layout light tablet reports: no horizontal page overflow",
       "status": "PASS",
       "note": "",
-      "ms": 225
+      "ms": 244
+    },
+    {
+      "id": "L-light-tablet-deploy",
+      "title": "Layout light tablet deploy: no horizontal page overflow",
+      "status": "PASS",
+      "note": "",
+      "ms": 269
+    },
+    {
+      "id": "L-light-tablet-deployments",
+      "title": "Layout light tablet deployments: no horizontal page overflow",
+      "status": "PASS",
+      "note": "",
+      "ms": 294
     },
     {
       "id": "L-light-tablet-docs",
       "title": "Layout light tablet docs: no horizontal page overflow",
       "status": "PASS",
       "note": "",
-      "ms": 235
+      "ms": 277
     },
     {
       "id": "L-light-tablet-settings",
       "title": "Layout light tablet settings: no horizontal page overflow",
       "status": "PASS",
       "note": "",
-      "ms": 214
+      "ms": 228
     },
     {
       "id": "L-light-desktop-dashboard",
@@ -719,70 +828,84 @@
       "title": "Layout light desktop studio: no horizontal page overflow",
       "status": "PASS",
       "note": "",
-      "ms": 223
+      "ms": 262
     },
     {
       "id": "L-light-desktop-lab",
       "title": "Layout light desktop lab: no horizontal page overflow",
       "status": "PASS",
       "note": "",
-      "ms": 301
+      "ms": 289
     },
     {
       "id": "L-light-desktop-inspector",
       "title": "Layout light desktop inspector: no horizontal page overflow",
       "status": "PASS",
       "note": "",
-      "ms": 216
+      "ms": 227
     },
     {
       "id": "L-light-desktop-conformance",
       "title": "Layout light desktop conformance: no horizontal page overflow",
       "status": "PASS",
       "note": "",
-      "ms": 237
+      "ms": 251
     },
     {
       "id": "L-light-desktop-evidence",
       "title": "Layout light desktop evidence: no horizontal page overflow",
       "status": "PASS",
       "note": "",
-      "ms": 239
+      "ms": 245
     },
     {
       "id": "L-light-desktop-reports",
       "title": "Layout light desktop reports: no horizontal page overflow",
       "status": "PASS",
       "note": "",
-      "ms": 234
+      "ms": 237
+    },
+    {
+      "id": "L-light-desktop-deploy",
+      "title": "Layout light desktop deploy: no horizontal page overflow",
+      "status": "PASS",
+      "note": "",
+      "ms": 260
+    },
+    {
+      "id": "L-light-desktop-deployments",
+      "title": "Layout light desktop deployments: no horizontal page overflow",
+      "status": "PASS",
+      "note": "",
+      "ms": 224
     },
     {
       "id": "L-light-desktop-docs",
       "title": "Layout light desktop docs: no horizontal page overflow",
       "status": "PASS",
       "note": "",
-      "ms": 223
+      "ms": 238
     },
     {
       "id": "L-light-desktop-settings",
       "title": "Layout light desktop settings: no horizontal page overflow",
       "status": "PASS",
       "note": "",
-      "ms": 238
+      "ms": 245
     },
     {
       "id": "L-mobile-menu",
       "title": "Mobile: sidebar is hidden until the menu button is used",
       "status": "PASS",
       "note": "",
-      "ms": 168
+      "ms": 215
     },
     {
       "id": "F99",
       "title": "No uncaught page errors or app console errors during the run",
       "status": "PASS",
-      "note": "114 console errors total, 114 ignored (network/font)",
-      "ms": 1
+      "note": "125 console errors total, 125 ignored (network/font)",
+      "ms": 0
     }
   ]
 }

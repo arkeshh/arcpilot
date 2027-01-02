@@ -22,6 +22,15 @@ ArcPilot is a developer test bench for a **draft** standard. Read this before re
 - The reference proxy is upgradeable. Verification results are point-in-time. The Contract Inspector now reads which implementation answers at the address and says whether it is the one the matrix was checked against, and the matrix has a "Check for upgrade now" button. An unrecognized implementation is a warning that the rows may not apply, not a failure.
 - Only the reference ABI shapes (and the draft's `fund` and `setProvider` variants) are known. Other implementations may differ and will show as "layout not recognised" or as probe differences.
 
+## Registry, Deployment Lab and wallet flows
+
+- The registry contract has **not been deployed** to Arc Testnet. The wallet flows (deploy, register, deprecate) were tested only with a **scripted stand-in wallet against a local fork**, never with a real wallet extension and never on the live network. Your first live deployment is the first real test of that path.
+- The Lab's code check means the deployed executable code equals this app's build. It is not source verification on the explorer, which is a separate manual step whose exact command was not tested for Arc's explorer. The explorer record lookup has only been tested with fake responses.
+- A registration proves that an address registered a hash at a time. It does not prove authorship or quality, and the registry is permissionless, so anyone can register any hash under their own address.
+- The registry is immutable: a registration cannot be edited or deleted (only deprecated, once), and a mistaken registration stays visible forever.
+- The 1,000-version case was run in Foundry; the local fork run used 200 versions.
+- Deployment History is stored only in this browser.
+
 ## On-chain features
 
 - Read-only. ArcPilot never signs or sends transactions, and the wallet button does not change that.

@@ -133,3 +133,9 @@ Added: implementation and ABI detection in the Contract Inspector, an upgrade ch
 ## Update 2026-12-27 (third): adversarial corpus, plain English, MCP server
 
 New: 33 adversarial scenarios (`src/engine/adversarial.ts`), a plain-English rule list in the Evaluator Studio (`src/engine/describe.ts`) and a read-only MCP server (`mcp/arcpilot-mcp.ts`). Running the adversarial corpus against the real evaluator found two wrong guesses of mine, not engine bugs: a declared hash with surrounding whitespace is trimmed and accepted (documented, X12), and a whitespace-only summary is already treated as missing (X44). The MCP server was tested at the protocol level by spawning it and exchanging JSON-RPC (initialize, tool list, evaluate with a tampered-evidence check, bad-input errors); it has not been tried with a real MCP client. Unit and view tests: 133 pass (12 files). Browser suite: **95 of 95 pass** (new: F36 runs all 33 adversarial scenarios, F37 checks the plain-English list).
+
+## Update 2026-01-02: registry, Deployment Lab and new tabs
+
+Added: Contract Deployment Lab, Deployment History, Registry/Coverage/Compare tabs, Failure debugger, Load demo workspace. Unit and view tests: see `bun run test` (17 files). Main browser suite: 111 of 111 pass (now including the two deployment pages in every viewport and theme, the demo workspace, the three new Studio tabs and the Failure debugger). Wallet-flow browser suite (`bun run qa:deploy`): 20 of 20 pass against a scripted wallet and a local fork.
+
+Defects the browser run found and that were fixed: the Registry tab selected a freshly filtered array from the store on every render (React error 185, an endless update loop; it now selects the stored array and filters in a memo). A stale preview server briefly served the old bundle and reproduced the bug after the fix; the run is only trustworthy after restarting the server.

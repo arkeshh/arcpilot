@@ -139,6 +139,8 @@ function LocalData() {
     ['Suite runs', s.runs.length],
     ['Evidence bundles', s.evidence.length],
     ['Inspected jobs', s.inspections.length],
+    ['Registry deployments (incl. failed)', s.deployments.length],
+    ['Registry transactions from Evaluator Studio', s.registrations.length],
   ]
 
   const exportAll = () => {
@@ -179,6 +181,7 @@ function LocalData() {
           <button className="btn btn-danger justify-start" disabled={s.runs.length === 0} onClick={() => void wipe('Delete all runs and baselines?', 'The Regression History is emptied and every baseline is removed.', () => actions.clearRuns(), 'Run history deleted')}>Delete run history</button>
           <button className="btn btn-danger justify-start" disabled={s.evidence.length === 0} onClick={() => void wipe('Delete all evidence bundles?', 'Bundles saved in the Evidence Vault are removed from this browser. Exported files are not affected.', () => actions.clearEvidence(), 'Evidence deleted')}>Delete evidence bundles</button>
           <button className="btn btn-danger justify-start" disabled={s.inspections.length === 0} onClick={() => void wipe('Delete the inspected-job list?', 'Only the list kept in this browser. Nothing on chain changes.', () => actions.clearInspections(), 'Inspection list deleted')}>Delete inspected jobs</button>
+          <button className="btn btn-danger justify-start" disabled={s.deployments.length + s.registrations.length === 0} onClick={() => void wipe('Delete the deployment history?', 'Only the list kept in this browser. Contracts and transactions on Arc Testnet are not affected, and you can track an address again.', () => actions.clearDeployments(), 'Deployment history deleted')}>Delete deployment history ({s.deployments.length + s.registrations.length})</button>
           <button className="btn btn-danger justify-start" disabled={s.customTests.length + s.customConformance.length === 0} onClick={() => void wipe('Delete all custom scenarios and cases?', 'Built-in scenarios are not affected.', () => actions.clearCustomTests(), 'Custom tests deleted')}>Delete custom scenarios</button>
         </div>
         <div className="mt-4 pt-4 border-t border-line">

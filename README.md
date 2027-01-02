@@ -70,6 +70,12 @@ bun run cli verify-evidence evidence.json
 
 Results from the last run are in `docs/qa/`.
 
+## Evaluator registry and the Deployment Lab
+
+`contracts/ArcPilotEvaluatorRegistry.sol` is a small, immutable, permissionless contract that records evaluator version hashes onchain. It is **built and tested but not deployed**: the **Contract Deployment Lab** deploys it to Arc Testnet from *your* wallet (never automatically, never to mainnet; see `docs/DEPLOYMENT-LAB.md`), **Deployment History** keeps the records, and the **Registry** tab in Evaluator Studio registers and checks versions. Design: `contracts/ArcPilotEvaluatorRegistry-design.md`; results: `docs/qa/REGISTRY-REPORT.md`. Commands: `forge test`, `bun run build:registry-artifact`, `bun run qa:registry` (local fork), `bun run qa:deploy` (wallet flows against a scripted wallet on a local fork).
+
+Also new in Evaluator Studio: **Coverage** (which rule types the scenarios test both ways), **Compare** (run every scenario on two evaluators), and a **Failure debugger** in the Scenario Lab. The Overview has **Load demo workspace** (labelled sample data).
+
 ## Contributing and security
 
 See `CONTRIBUTING.md` and `SECURITY.md`. ArcPilot has not been independently audited.

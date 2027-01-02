@@ -1,0 +1,148 @@
+{
+  "generatedAt": "2027-01-02T10:14:57.587Z",
+  "note": "Wallet flows against a scripted wallet and a local anvil fork of Arc Testnet. No live transaction.",
+  "passed": 18,
+  "total": 20,
+  "results": [
+    {
+      "id": "D01",
+      "title": "Settings: point ArcPilot at the local fork RPC (http on localhost is allowed)",
+      "status": "PASS",
+      "note": "",
+      "ms": 140
+    },
+    {
+      "id": "D02",
+      "title": "Sidebar: a Deployment section with the Lab and History",
+      "status": "PASS",
+      "note": "",
+      "ms": 4
+    },
+    {
+      "id": "D03",
+      "title": "Lab: shows the network, the artifact validation and a disabled deploy button before a wallet is connected",
+      "status": "PASS",
+      "note": "",
+      "ms": 16
+    },
+    {
+      "id": "D04",
+      "title": "Lab: connect the (scripted) wallet through the wallet modal",
+      "status": "PASS",
+      "note": "",
+      "ms": 1175
+    },
+    {
+      "id": "D05",
+      "title": "Lab: pre-flight reads the RPC chain ID, estimates gas for this bytecode and checks the balance",
+      "status": "PASS",
+      "note": "",
+      "ms": 242
+    },
+    {
+      "id": "D06",
+      "title": "Lab: cancelling the confirmation sends nothing",
+      "status": "PASS",
+      "note": "",
+      "ms": 88
+    },
+    {
+      "id": "D07",
+      "title": "Lab: rejecting in the wallet is reported as \"declined\" and records nothing",
+      "status": "PASS",
+      "note": "",
+      "ms": 152
+    },
+    {
+      "id": "D08",
+      "title": "Lab: approving sends exactly one transaction, and success is shown only after a confirmed receipt",
+      "status": "PASS",
+      "note": "",
+      "ms": 483
+    },
+    {
+      "id": "D09",
+      "title": "Lab: the verification lists an exact code match and a creation-transaction match",
+      "status": "PASS",
+      "note": "",
+      "ms": 9
+    },
+    {
+      "id": "D10",
+      "title": "History: the deployment is recorded as confirmed, with an exact code match and explorer links",
+      "status": "PASS",
+      "note": "",
+      "ms": 60
+    },
+    {
+      "id": "D11",
+      "title": "History: \"Verify now\" re-checks the live code",
+      "status": "PASS",
+      "note": "",
+      "ms": 232
+    },
+    {
+      "id": "D12",
+      "title": "History: tracking a registry address accepts only code that matches, and refuses an ordinary address",
+      "status": "PASS",
+      "note": "",
+      "ms": 15557
+    },
+    {
+      "id": "D13",
+      "title": "Studio: the new Coverage tab runs every scenario and lists the rule types",
+      "status": "PASS",
+      "note": "",
+      "ms": 56
+    },
+    {
+      "id": "D14",
+      "title": "Studio: the Compare tab diffs two evaluators and runs all scenarios on both",
+      "status": "PASS",
+      "note": "",
+      "ms": 73
+    },
+    {
+      "id": "D15",
+      "title": "Registry tab: the canonical hash is shown, and an unregistered config reads \"Not registered\"",
+      "status": "PASS",
+      "note": "",
+      "ms": 118
+    },
+    {
+      "id": "D16",
+      "title": "Registry tab: publishing asks for confirmation, sends one transaction, and the registry then reads current",
+      "status": "PASS",
+      "note": "",
+      "ms": 2445
+    },
+    {
+      "id": "D17",
+      "title": "Registry tab: registering the same hash again is blocked before anything is sent",
+      "status": "PASS",
+      "note": "",
+      "ms": 4
+    },
+    {
+      "id": "D18",
+      "title": "Registry tab: deprecating asks for confirmation and the registry then reads \"deprecated\"",
+      "status": "FAIL",
+      "note": "locator.waitFor: Timeout 60000ms exceeded.\nCall log:\n  - waiting for getByText('Registered but deprecated', { exact: true }).first() to be visible\n",
+      "ms": 60106
+    },
+    {
+      "id": "D19",
+      "title": "History: both registry transactions are listed with explorer links",
+      "status": "FAIL",
+      "note": "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for getByText('Deprecated').first() to be visible\n",
+      "ms": 15059
+    },
+    {
+      "id": "D20",
+      "title": "No uncaught page errors",
+      "status": "PASS",
+      "note": "",
+      "ms": 1
+    }
+  ]
+}

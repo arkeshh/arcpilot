@@ -30,3 +30,7 @@ URLs keep the same `?v=` names, so old links still open the right page. Saved da
 ## Keyboard and accessibility
 
 Ctrl/Cmd + K opens the command palette (arrow keys, Enter, Escape). Menus and dialogs close with Escape and return focus; confirmation dialogs focus the safe choice for destructive actions. The sidebar is a landmark with `aria-current` on the open page, icon-only buttons have labels, and status is never shown by colour alone. This has not been checked with a screen reader.
+
+## 2026-01-02 additions
+
+New pages: **Contract Deployment Lab** and **Deployment History** (sidebar section "Deployment"). New Evaluator Studio tabs: **Coverage**, **Compare**, **Registry**. New in the Scenario Lab: **Failure debugger** under a failing scenario. New on the Overview: **Load demo workspace**. The deployment records are stored in the browser like everything else and are included in the backup and the "Local data" counts in Settings.

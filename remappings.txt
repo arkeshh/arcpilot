@@ -1,2 +1,3 @@
 forge-std/=lib/forge-std/src/
 @openzeppelin/contracts/=node_modules/@openzeppelin/contracts/
+@openzeppelin/contracts-upgradeable/=contracts/imported/0xa316fd02827242d537f84730f8a37d0ba5fd351a/lib/openzeppelin-contracts-upgradeable/contracts/

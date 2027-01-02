@@ -1,9 +1,9 @@
 import { createContext, useContext, useEffect, useRef } from 'react'
-import { BookOpen, FlaskConical, History, LayoutDashboard, ListChecks, PencilRuler, ScanSearch, Settings, Vault, type LucideIcon } from 'lucide-react'
+import { BookOpen, FlaskConical, History, LayoutDashboard, ListChecks, PencilRuler, Rocket, ScanSearch, ScrollText, Settings, Vault, type LucideIcon } from 'lucide-react'
 
-export type View = 'dashboard' | 'studio' | 'lab' | 'inspector' | 'conformance' | 'evidence' | 'reports' | 'docs' | 'settings'
+export type View = 'dashboard' | 'studio' | 'lab' | 'inspector' | 'conformance' | 'evidence' | 'reports' | 'deploy' | 'deployments' | 'docs' | 'settings'
 
-export const VIEWS: View[] = ['dashboard', 'studio', 'lab', 'inspector', 'conformance', 'evidence', 'reports', 'docs', 'settings']
+export const VIEWS: View[] = ['dashboard', 'studio', 'lab', 'inspector', 'conformance', 'evidence', 'reports', 'deploy', 'deployments', 'docs', 'settings']
 
 export interface ViewMeta {
   id: View
@@ -21,6 +21,8 @@ export const VIEW_META: Record<View, ViewMeta> = {
   conformance: { id: 'conformance', label: 'Conformance Center', icon: ListChecks, hint: 'Draft standard versus the Arc reference contract' },
   evidence: { id: 'evidence', label: 'Evidence Vault', icon: Vault, hint: 'Verify, sign and compare evidence bundles' },
   reports: { id: 'reports', label: 'Regression History', icon: History, hint: 'Past runs, baselines and regressions' },
+  deploy: { id: 'deploy', label: 'Contract Deployment Lab', icon: Rocket, hint: 'Deploy the evaluator registry to Arc Testnet from your wallet' },
+  deployments: { id: 'deployments', label: 'Deployment History', icon: ScrollText, hint: 'Registry deployments and onchain registrations' },
   docs: { id: 'docs', label: 'Documentation', icon: BookOpen, hint: 'Guides, CLI and known gaps' },
   settings: { id: 'settings', label: 'Settings', icon: Settings, hint: 'Preferences and local data' },
 }
@@ -28,6 +30,7 @@ export const VIEW_META: Record<View, ViewMeta> = {
 export const NAV_SECTIONS: Array<{ title: string; items: View[] }> = [
   { title: 'Workspace', items: ['dashboard', 'studio', 'lab', 'inspector'] },
   { title: 'Verification', items: ['conformance', 'evidence', 'reports'] },
+  { title: 'Deployment', items: ['deploy', 'deployments'] },
   { title: 'Resources', items: ['docs', 'settings'] },
 ]
 

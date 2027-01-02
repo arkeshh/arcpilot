@@ -1,0 +1,198 @@
+{
+  "generatedAt": "2027-01-02T09:51:39.412Z",
+  "note": "Local fork of Arc Testnet. Nothing was sent to the real network.",
+  "chainId": 5042002,
+  "passed": 30,
+  "total": 30,
+  "gas": {
+    "publish #1 (new evaluator)": 140240,
+    "publish version 1 (Bob)": 119968,
+    "publish version 2 (Bob)": 101015,
+    "publish version 10 (Bob)": 101015,
+    "publish version 100 (Bob)": 101015,
+    "publish version 200 (Bob)": 101015,
+    "deprecate": 32040
+  },
+  "results": [
+    {
+      "id": "F0",
+      "title": "The fork reports Arc Testnet (5042002)",
+      "pass": true,
+      "detail": "chain id 5042002"
+    },
+    {
+      "id": "F1",
+      "title": "Deployed bytecode verifies exactly (code, metadata, creation tx)",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "id": "F2",
+      "title": "Creation check: tx input equals the artifact and the receipt names the address",
+      "pass": true,
+      "detail": "[{\"id\":\"creation-status\",\"label\":\"Creation transaction succeeded\",\"status\":\"pass\",\"detail\":\"The receipt reports success.\"},{\"id\":\"creation-to\",\"label\":\"Transaction created a contract\",\"status\":\"pass\",\"detail\":\"It has no recipient, so it is a contract creation.\"},{\"id\":\"creation-input\",\"label\":\"Creation code matches the build\",\"status\":\"pass\",\"detail\":\"The transaction input is exactly ArcPilot's creation bytecode (the constructor takes no arguments).\"},{\"id\":\"creation-address\",\"label\":\"Receipt names this address\",\"status\":\"pass\",\"detail\":\"The receipt's contract address equals the address being verified.\"}]"
+    },
+    {
+      "id": "F3",
+      "title": "A build with one changed executable byte is a mismatch (and its creation input differs too)",
+      "pass": true,
+      "detail": "mismatch [\"executable\",\"creation-input\"]"
+    },
+    {
+      "id": "F4",
+      "title": "Same executable code with different metadata is reported as such",
+      "pass": true,
+      "detail": "same-code-different-metadata"
+    },
+    {
+      "id": "F5",
+      "title": "An address with no contract is reported as no code",
+      "pass": true,
+      "detail": "no-code"
+    },
+    {
+      "id": "F6",
+      "title": "First publish creates the evaluator and version 1, with both events",
+      "pass": true,
+      "detail": "EvaluatorCreated,VersionPublished"
+    },
+    {
+      "id": "F7",
+      "title": "evaluatorIdFor matches an independent keccak256(abi.encode(owner, salt))",
+      "pass": true,
+      "detail": "ids differ"
+    },
+    {
+      "id": "F8",
+      "title": "The same config hash again reverts ConfigAlreadyRegistered",
+      "pass": true,
+      "detail": "{\"ok\":false,\"error\":\"ConfigAlreadyRegistered\"}"
+    },
+    {
+      "id": "F9",
+      "title": "A zero config hash reverts ZeroConfigHash",
+      "pass": true,
+      "detail": "unexpected"
+    },
+    {
+      "id": "F10",
+      "title": "Another address cannot deprecate Alice's version (EvaluatorNotFound) and cannot publish into her evaluator",
+      "pass": true,
+      "detail": "an outsider changed Alice's evaluator"
+    },
+    {
+      "id": "F11",
+      "title": "Native value is refused: a call with value and a plain send both revert, and the registry balance stays unchanged",
+      "pass": true,
+      "detail": "call with value: {\"ok\":false,\"error\":\"reverted without a known error\"}; plain send receipt: reverted; balance 0 -> 0"
+    },
+    {
+      "id": "F12",
+      "title": "A second owner has a separate evaluator with the same salt, now holding 200 versions",
+      "pass": true,
+      "detail": "Bob has 200"
+    },
+    {
+      "id": "F13",
+      "title": "Publish gas does not grow with the version count (2nd, 10th, 100th, 200th within 2%)",
+      "pass": true,
+      "detail": "spread 0.00%: {\"2\":101015,\"10\":101015,\"100\":101015,\"200\":101015}"
+    },
+    {
+      "id": "F14",
+      "title": "Deprecate works once, emits VersionDeprecated, and a second call reverts AlreadyDeprecated",
+      "pass": true,
+      "detail": "unexpected"
+    },
+    {
+      "id": "F15",
+      "title": "Deprecation changes only the flag: hashes and time are unchanged",
+      "pass": true,
+      "detail": "[\"0x967f20e125c5f8dfba67a707f1d7459378c775862bf61bf0cb675fcd9828def3\",\"0x0000000000000000000000000000000000000000000000000000000000000007\",\"1798883465\",\"true\"]"
+    },
+    {
+      "id": "F16",
+      "title": "At count uint32.max - 1 the next publish succeeds and returns uint32.max",
+      "pass": true,
+      "detail": "{\"ok\":true,\"gas\":101003,\"logs\":[{\"name\":\"VersionPublished\",\"args\":{\"evaluatorId\":\"0xc1f14ee73529c4eb8bc8d435e345ae1db3ed0d7432ad1f0aba6e409cbe051a1b\",\"version\":4294967295,\"configHash\":\"0x000000000000000000000000000000000000000000000000000000000000000c\",\"metadataHash\":\"0x0000000000000000000000000000000000000000000000000000000000000000\"}}]}"
+    },
+    {
+      "id": "F17",
+      "title": "At uint32.max the next publish reverts VersionLimitReached and writes nothing",
+      "pass": true,
+      "detail": "{\"ok\":false,\"error\":\"VersionLimitReached\"}"
+    },
+    {
+      "id": "F18",
+      "title": "verifyRegistration: a deprecated version is reported as registered-but-deprecated",
+      "pass": true,
+      "detail": "registered-deprecated: Registered, but the owner has deprecated this version."
+    },
+    {
+      "id": "F19",
+      "title": "verifyRegistration: a current version is registered-current, read at a block",
+      "pass": true,
+      "detail": "registered-current"
+    },
+    {
+      "id": "F20-wrong-owner-who-has-her-own-evaluator-under-the-same-salt",
+      "title": "verifyRegistration: wrong owner who has her own evaluator under the same salt gives mismatch",
+      "pass": true,
+      "detail": "mismatch: The registered hash differs from the expected hash."
+    },
+    {
+      "id": "F20-wrong-owner-who-never-registered-anything",
+      "title": "verifyRegistration: wrong owner who never registered anything gives not-registered",
+      "pass": true,
+      "detail": "not-registered: This evaluator is not registered."
+    },
+    {
+      "id": "F20-wrong-hash-for-the-version",
+      "title": "verifyRegistration: wrong hash for the version gives mismatch",
+      "pass": true,
+      "detail": "mismatch: The registered hash differs from the expected hash."
+    },
+    {
+      "id": "F20-version-that-does-not-exist",
+      "title": "verifyRegistration: version that does not exist gives not-registered",
+      "pass": true,
+      "detail": "not-registered: That version is not registered."
+    },
+    {
+      "id": "F20-version-0",
+      "title": "verifyRegistration: version 0 gives not-registered",
+      "pass": true,
+      "detail": "not-registered: That version is not registered."
+    },
+    {
+      "id": "F20-a-hash-registered-under-another-version",
+      "title": "verifyRegistration: a hash registered under another version gives mismatch",
+      "pass": true,
+      "detail": "mismatch: The registered hash differs from the expected hash."
+    },
+    {
+      "id": "F20-wrong-chain-in-the-record",
+      "title": "verifyRegistration: wrong chain in the record gives mismatch",
+      "pass": true,
+      "detail": "mismatch: Wrong chain: this registry is only for Arc Testnet."
+    },
+    {
+      "id": "F21",
+      "title": "verifyRegistration: a copy built with different metadata passes the code check but holds no registration",
+      "pass": true,
+      "detail": "not-registered"
+    },
+    {
+      "id": "F21b",
+      "title": "verifyRegistration: a contract with changed code is rejected before any read",
+      "pass": true,
+      "detail": "mismatch: The code at this address is not ArcPilot's registry."
+    },
+    {
+      "id": "F22",
+      "title": "verifyRegistration: an address with no code is a mismatch",
+      "pass": true,
+      "detail": "mismatch"
+    }
+  ]
+}

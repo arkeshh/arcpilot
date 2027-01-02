@@ -1,12 +1,15 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Activity, CheckCircle2, Circle, FlaskConical, GitCompare, Layers, PencilRuler, Plus, ScanSearch, ShieldCheck, Upload, Vault, XCircle, type LucideIcon } from 'lucide-react'
+import { Activity, CheckCircle2, Sparkles, Circle, FlaskConical, GitCompare, Layers, PencilRuler, Plus, ScanSearch, ShieldCheck, Upload, Vault, XCircle, type LucideIcon } from 'lucide-react'
 import { CONFORMANCE_CASES, runConformance } from '@/engine/conformance'
 import { verifyEvidence } from '@/engine/evidence'
 import { compareRuns, suiteStats } from '@/engine/reports'
 import { validateEvaluatorConfig } from '@/engine/schemas'
 import { setPending, useNav, type View } from '@/nav'
 import { useNetworkStatus } from '@/hooks/useNetworkStatus'
+import { loadDemoWorkspace } from '@/store/demo'
 import { SAMPLE_CONFIG_ID, useStore } from '@/store/store'
+import { useConfirm } from '@/ui/confirm'
+import { toast } from 'sonner'
 import { Dot, EmptyState, Notice, PageHeader, Panel, SampleBadge, fmtRel, fmtTime, suiteLabel } from '@/ui/primitives'
 
 type Tone = 'success' | 'danger' | 'warn' | 'idle'
@@ -37,6 +40,7 @@ function HealthRing({ percent }: { percent: number }) {
 
 export default function Dashboard() {
   const go = useNav()
+  const confirm = useConfirm()
   const configs = useStore((s) => s.configs)
   const versions = useStore((s) => s.versions)
   const activeId = useStore((s) => s.activeConfigId)
@@ -101,6 +105,16 @@ export default function Dashboard() {
     { label: 'Run scenarios', icon: FlaskConical, run: () => go('lab') },
     { label: 'Inspect job', icon: ScanSearch, run: () => go('inspector') },
     { label: 'Verify evidence', icon: ShieldCheck, run: () => go('evidence') },
+    {
+      label: 'Load demo workspace',
+      icon: Sparkles,
+      run: () => void (async () => {
+        const ok = await confirm({ title: 'Load the demo workspace?', confirmLabel: 'Load demo', body: 'Adds labelled SAMPLE data: the sample evaluator (restored if you deleted it), one real run of the standard scenarios set as the baseline, and one evidence bundle from a real evaluation. Nothing is deleted or overwritten and nothing touches a blockchain.' })
+        if (!ok) return
+        const d = await loadDemoWorkspace()
+        toast.success(`Demo loaded: ${d.passed} of ${d.total} scenarios passed${d.restoredSample ? ', sample evaluator restored' : ''}`)
+      })(),
+    },
   ]
 
   return (

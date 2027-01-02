@@ -67,3 +67,10 @@ The code is ready for a public **read-only testnet demo** once a host is connect
 - [x] Pushed to https://github.com/arkeshh/arcpilot (commit `95b9352`). A clean clone of that commit installs with `--frozen-lockfile`, passes `bun run check` and all 133 tests, builds, answers a ping from the MCP server and runs the CLI.
 - [x] Vercel demo redeployed with the current interface. Checked in a real browser against the live URL: the Scenario Lab runs the 12 standard and the 33 adversarial scenarios with none failing, the Overview reads the live Arc Testnet block, and there were no page errors. The full 95-check suite was run on the local build, not on the deployed copy.
 - [ ] No `LICENSE` file yet (decision deferred), so the code is "all rights reserved" by default.
+
+## 2026-01-02: registry and Deployment Lab
+
+- [x] Registry contract: 61 Foundry tests, 100% coverage, two automated reviews without material findings, Slither with no High or Medium findings, 30 of 30 local-fork checks (`docs/qa/REGISTRY-REPORT.md`).
+- [x] Deployment Lab, Deployment History, Registry/Coverage/Compare tabs, Failure debugger, demo workspace: unit tests and a 20-check wallet-flow browser test on a local fork (`bun run qa:deploy`).
+- [ ] **Not deployed.** The first deployment to Arc Testnet from a real wallet has not happened; run it yourself from the Lab (`docs/DEPLOYMENT-LAB.md`).
+- [ ] No real wallet extension has been tested.

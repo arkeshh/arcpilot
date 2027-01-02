@@ -11,12 +11,15 @@ import { useConfirm } from '@/ui/confirm'
 import { Menu } from '@/ui/Menu'
 import { Notice, PageHeader, SampleBadge, Tabs, download, safeJson } from '@/ui/primitives'
 import JsonTab from './JsonTab'
+import CompareTab from './CompareTab'
+import CoverageTab from './CoverageTab'
 import PreviewTab from './PreviewTab'
+import RegistryTab from './RegistryTab'
 import RulesTab from './RulesTab'
 import SummaryPanel from './SummaryPanel'
 import VersionsTab from './VersionsTab'
 
-type Tab = 'builder' | 'json' | 'test' | 'versions'
+type Tab = 'builder' | 'json' | 'test' | 'coverage' | 'compare' | 'registry' | 'versions'
 
 /** Bump a rule's version when its label or config differs from the saved copy. */
 function bumpRuleVersions(saved: EvaluatorConfig | undefined, draft: EvaluatorConfig): EvaluatorConfig {
@@ -170,7 +173,7 @@ function StudioEditor({ saved, configs, startImport }: { saved: EvaluatorConfig;
 
         <div className="min-w-0 grid gap-4 content-start">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <Tabs<Tab> value={tab} onChange={setTab} tabs={[{ id: 'builder', label: 'Visual builder' }, { id: 'json', label: 'JSON editor' }, { id: 'test', label: 'Test' }, { id: 'versions', label: 'Versions' }]} />
+            <Tabs<Tab> value={tab} onChange={setTab} tabs={[{ id: 'builder', label: 'Visual builder' }, { id: 'json', label: 'JSON editor' }, { id: 'test', label: 'Test' }, { id: 'coverage', label: 'Coverage' }, { id: 'compare', label: 'Compare' }, { id: 'registry', label: 'Registry' }, { id: 'versions', label: 'Versions' }]} />
             <div className="text-xs text-subtle flex items-center gap-2">
               <span className="mono">{saved.name} · v{saved.version}</span>
               {dirty && <span className="badge badge-warn">UNSAVED CHANGES</span>}
@@ -187,6 +190,9 @@ function StudioEditor({ saved, configs, startImport }: { saved: EvaluatorConfig;
             </div>
           )}
           {tab === 'test' && <PreviewTab draft={draft} />}
+          {tab === 'coverage' && <CoverageTab draft={draft} />}
+          {tab === 'compare' && <CompareTab draft={draft} saved={saved} />}
+          {tab === 'registry' && <RegistryTab saved={saved} dirty={dirty} />}
           {tab === 'versions' && <VersionsTab configId={saved.id} onRestore={(c) => { setDraft({ ...c, id: saved.id, version: saved.version }); setTab('builder'); toast.info(`Loaded v${c.version} into the editor. Save to publish it as a new version.`) }} />}
         </div>
       </div>

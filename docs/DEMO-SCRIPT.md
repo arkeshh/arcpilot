@@ -32,3 +32,9 @@ Everything below runs in the app as it is. Nothing is mocked: the Lab and Confor
 - Inspector shows an RPC error or "INCOMPLETE": the public RPC rate-limited. Wait a few seconds and press the button again.
 - The Lab shows failures with the sample evaluator: you are on the modified copy. Choose the sample evaluator in the **Evaluator under test** list.
 - Nothing loads at all: reload. State is stored in the browser, so your evaluators and runs are still there.
+
+## Optional: the registry and Deployment Lab (2 minutes, only if you have tried it yourself)
+
+The registry contract is built and tested but **not deployed**, and the wallet flows were tested only with a scripted wallet on a local fork. If you show it, open **Contract Deployment Lab**, point at the artifact validation and the note "Testnet only, never automatic", and say plainly that nothing has been deployed yet. Do not claim a deployment that has not happened. If you have deployed it from your own wallet beforehand, show **Deployment History** (confirmed, exact code match) and the **Registry** tab (register, then "Registered and current").
+
+New quick things to show: **Load demo workspace** on the Overview (labelled sample data), the **Failure debugger** under a failing scenario in the Scenario Lab, and the **Coverage** and **Compare** tabs in Evaluator Studio.

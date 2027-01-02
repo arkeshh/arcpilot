@@ -13,6 +13,7 @@ import { usePending } from '@/nav'
 import { actions, useStore } from '@/store/store'
 import { useConfirm } from '@/ui/confirm'
 import { Dot, Notice, PageHeader, Panel, SampleBadge, download, fmtRel } from '@/ui/primitives'
+import FailureDebugger from './FailureDebugger'
 import ResultDetail from './ResultDetail'
 import TestCaseEditor, { blankTest } from './TestCaseEditor'
 
@@ -235,6 +236,7 @@ export default function SimulationLab() {
                 onDelete={current.builtin ? undefined : () => void remove(current)}
                 onEvidence={() => void makeEvidence(current)}
               />
+              {results[current.id] && <FailureDebugger test={current} result={results[current.id]} config={config} />}
             </div>
 
             <Panel

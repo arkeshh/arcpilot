@@ -37,6 +37,49 @@ export interface InspectionRecord {
   evaluator: string
 }
 
+/**
+ * A registry contract ArcPilot knows about. `deployed-here` means the Deployment Lab sent the transaction and a confirmed
+ * receipt named the address; `tracked` means you pasted an address and its code passed the verification. A reverted
+ * deployment is kept with status `failed` and no address, so the history never hides a failure.
+ */
+export interface DeploymentRecord {
+  id: string
+  at: string
+  chainId: number
+  contract: 'ArcPilotEvaluatorRegistry'
+  origin: 'deployed-here' | 'tracked'
+  status: 'confirmed' | 'failed'
+  address: string | null
+  txHash: string | null
+  blockNumber: string | null
+  deployer: string | null
+  gasUsed: string | null
+  /** keccak256 of the creation bytecode that was sent, so the history says exactly which build it was. */
+  bytecodeKeccak: string
+  solc: string
+  verdict?: string
+  verifiedAt?: string
+  note?: string
+}
+
+/** A publish or deprecate transaction sent from Evaluator Studio, recorded only from a confirmed receipt. */
+export interface RegistrationRecord {
+  id: string
+  at: string
+  action: 'publish' | 'deprecate'
+  status: 'confirmed' | 'failed'
+  chainId: number
+  registry: string
+  owner: string
+  evaluatorId: string
+  configId: string
+  configVersion: number
+  configHash: string
+  registryVersion: number | null
+  txHash: string
+  blockNumber: string | null
+}
+
 export interface Settings {
   workspaceName: string
   sidebarCollapsed: boolean
@@ -69,6 +112,8 @@ export interface AppState {
   baselines: Record<string, string>
   evidence: StoredEvidence[]
   inspections: InspectionRecord[]
+  deployments: DeploymentRecord[]
+  registrations: RegistrationRecord[]
   activeConfigId: string
 }
 
@@ -86,6 +131,8 @@ function seed(): AppState {
     baselines: {},
     evidence: [],
     inspections: [],
+    deployments: [],
+    registrations: [],
     activeConfigId: cfg.id,
   }
 }
@@ -94,6 +141,33 @@ const isArr = (v: unknown): v is unknown[] => Array.isArray(v)
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v)
 
 /** Accept saved state only when every top-level field has the right shape; anything else falls back to the seed. */
+const ADDR = /^0x[0-9a-fA-F]{40}$/
+const HASH32 = /^0x[0-9a-fA-F]{64}$/
+const str = (v: unknown, max = 200): v is string => typeof v === 'string' && v.length <= max
+const addrOrNull = (v: unknown) => v === null || (typeof v === 'string' && ADDR.test(v))
+const hashOrNull = (v: unknown) => v === null || (typeof v === 'string' && HASH32.test(v))
+
+function isDeployment(v: unknown): v is DeploymentRecord {
+  return (
+    isObj(v) && str(v.id, 80) && str(v.at, 40) && typeof v.chainId === 'number' && v.contract === 'ArcPilotEvaluatorRegistry' &&
+    (v.origin === 'deployed-here' || v.origin === 'tracked') && (v.status === 'confirmed' || v.status === 'failed') &&
+    addrOrNull(v.address) && hashOrNull(v.txHash) && (v.blockNumber === null || str(v.blockNumber, 30)) && addrOrNull(v.deployer) &&
+    (v.gasUsed === null || str(v.gasUsed, 30)) && str(v.bytecodeKeccak, 70) && str(v.solc, 30) &&
+    // a confirmed record must name a contract address: the history never claims a deployment it cannot point to
+    (v.status === 'failed' || v.address !== null)
+  )
+}
+
+function isRegistration(v: unknown): v is RegistrationRecord {
+  return (
+    isObj(v) && str(v.id, 80) && str(v.at, 40) && (v.action === 'publish' || v.action === 'deprecate') && (v.status === 'confirmed' || v.status === 'failed') &&
+    typeof v.chainId === 'number' && typeof v.registry === 'string' && ADDR.test(v.registry) && typeof v.owner === 'string' && ADDR.test(v.owner) &&
+    typeof v.evaluatorId === 'string' && HASH32.test(v.evaluatorId) && str(v.configId, 80) && typeof v.configVersion === 'number' &&
+    typeof v.configHash === 'string' && HASH32.test(v.configHash) && (v.registryVersion === null || typeof v.registryVersion === 'number') &&
+    typeof v.txHash === 'string' && HASH32.test(v.txHash) && (v.blockNumber === null || str(v.blockNumber, 30))
+  )
+}
+
 export function sanitize(raw: unknown): AppState | null {
   if (!isObj(raw) || !isArr(raw.configs) || raw.configs.length === 0) return null
   const base = seed()
@@ -117,6 +191,8 @@ export function sanitize(raw: unknown): AppState | null {
     baselines: isObj(raw.baselines) ? (raw.baselines as AppState['baselines']) : {},
     evidence: isArr(raw.evidence) ? (raw.evidence as AppState['evidence']) : [],
     inspections: isArr(raw.inspections) ? (raw.inspections as AppState['inspections']) : [],
+    deployments: isArr(raw.deployments) ? raw.deployments.filter(isDeployment) : [],
+    registrations: isArr(raw.registrations) ? raw.registrations.filter(isRegistration) : [],
     activeConfigId: activeId,
   }
 }
@@ -234,6 +310,27 @@ export const actions = {
   },
   addInspection(rec: Omit<InspectionRecord, 'id' | 'at'>) {
     commit({ ...state, inspections: cap([{ ...rec, id: newId('insp'), at: new Date().toISOString() }, ...state.inspections], 30) })
+  },
+  addDeployment(rec: Omit<DeploymentRecord, 'id' | 'at'>) {
+    const full = { ...rec, id: newId('dep'), at: new Date().toISOString() }
+    if (!isDeployment(full)) throw new Error('Refusing to record a deployment without a valid address and hashes')
+    commit({ ...state, deployments: cap([full, ...state.deployments], 100) })
+    return full
+  },
+  updateDeployment(id: string, patch: Partial<Pick<DeploymentRecord, 'verdict' | 'verifiedAt' | 'note'>>) {
+    commit({ ...state, deployments: state.deployments.map((d) => (d.id === id ? { ...d, ...patch } : d)) })
+  },
+  removeDeployment(id: string) {
+    commit({ ...state, deployments: state.deployments.filter((d) => d.id !== id) })
+  },
+  addRegistration(rec: Omit<RegistrationRecord, 'id' | 'at'>) {
+    const full = { ...rec, id: newId('reg'), at: new Date().toISOString() }
+    if (!isRegistration(full)) throw new Error('Refusing to record a registration with invalid addresses or hashes')
+    commit({ ...state, registrations: cap([full, ...state.registrations], 200) })
+    return full
+  },
+  clearDeployments() {
+    commit({ ...state, deployments: [], registrations: [] })
   },
   setSettings(patch: Partial<Settings>) {
     commit({ ...state, settings: sanitizeSettings({ ...state.settings, ...patch }) })

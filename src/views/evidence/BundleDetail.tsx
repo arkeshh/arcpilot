@@ -7,8 +7,12 @@ import { useStore, type StoredEvidence } from '@/store/store'
 import { Code, CopyValue, Field, Panel, StatusBadge, Tabs, download, fmtTime } from '@/ui/primitives'
 import RuleResults from '@/ui/RuleResults'
 import SignatureAndBinding from './SignatureAndBinding'
+import FilesTab from './FilesTab'
+import ShareTab from './ShareTab'
+import type { BindingCheck } from '@/engine/evidence'
+import type { FileCheckReport } from '@/engine/evidenceFiles'
 
-type Tab = 'summary' | 'checks' | 'signature' | 'compare' | 'report'
+type Tab = 'summary' | 'checks' | 'files' | 'signature' | 'compare' | 'report' | 'share'
 
 const Row = ({ k, children }: { k: string; children: ReactNode }) => (
   <div className="grid gap-1 sm:grid-cols-[170px_1fr] sm:items-baseline py-2 border-b border-line last:border-0"><dt className="text-[13px] text-subtle">{k}</dt><dd className="text-sm min-w-0 break-words">{children}</dd></div>
@@ -17,6 +21,8 @@ const Row = ({ k, children }: { k: string; children: ReactNode }) => (
 export default function BundleDetail({ current, ver, onDelete }: { current: StoredEvidence; ver: VerificationReport | null; onDelete: () => void }) {
   const list = useStore((s) => s.evidence)
   const [tab, setTab] = useState<Tab>('summary')
+  const [filesReport, setFilesReport] = useState<FileCheckReport | null>(null)
+  const [binding, setBinding] = useState<BindingCheck[] | null>(null)
   const [cmp, setCmp] = useState('')
   const [probe, setProbe] = useState('')
   const [probeState, setProbeState] = useState<{ text: string; hash: string } | null>(null)
@@ -63,7 +69,7 @@ export default function BundleDetail({ current, ver, onDelete }: { current: Stor
         </div>
       </div>
 
-      <Tabs<Tab> value={tab} onChange={setTab} tabs={[{ id: 'summary', label: 'Summary' }, { id: 'checks', label: 'Checks' }, { id: 'signature', label: 'Signature and chain' }, { id: 'compare', label: 'Compare' }, { id: 'report', label: 'Report' }]} />
+      <Tabs<Tab> value={tab} onChange={setTab} tabs={[{ id: 'summary', label: 'Summary' }, { id: 'checks', label: 'Checks' }, { id: 'files', label: 'Files' }, { id: 'signature', label: 'Signature and chain' }, { id: 'compare', label: 'Compare' }, { id: 'report', label: 'Report' }, { id: 'share', label: 'Reports to share' }]} />
 
       {tab === 'summary' && ver && (
         <div className="grid gap-5">
@@ -104,7 +110,11 @@ export default function BundleDetail({ current, ver, onDelete }: { current: Stor
 
       {tab === 'checks' && (bundle ? <Panel title={`Individual rule results (${bundle.checks.length})`}><div className="-m-4"><RuleResults checks={bundle.checks} /></div></Panel> : <p className="text-sm text-muted">The bundle did not pass schema validation, so its checks cannot be shown.</p>)}
 
-      {tab === 'signature' && (bundle ? <SignatureAndBinding id={current.id} bundle={bundle} ver={ver} /> : <p className="text-sm text-muted">The bundle did not pass schema validation.</p>)}
+      {tab === 'signature' && (bundle ? <SignatureAndBinding id={current.id} bundle={bundle} ver={ver} onChecks={setBinding} /> : <p className="text-sm text-muted">The bundle did not pass schema validation.</p>)}
+
+      {tab === 'files' && (bundle ? <FilesTab bundle={bundle} report={filesReport} onReport={setFilesReport} /> : <p className="text-sm text-muted">The bundle did not pass schema validation.</p>)}
+
+      {tab === 'share' && (bundle && ver ? <ShareTab bundle={bundle} ver={ver} extras={{ files: filesReport ?? undefined, binding: binding ?? undefined }} /> : <p className="text-sm text-muted">No report: the bundle did not pass schema validation.</p>)}
 
       {tab === 'compare' && (
         <Panel title="Compare with another bundle" aside={<GitCompare size={15} />}>

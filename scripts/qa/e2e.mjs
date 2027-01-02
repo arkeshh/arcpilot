@@ -445,6 +445,43 @@ await check('F38', 'Overview: Load demo workspace asks first, then adds a real r
   await nav('Regression History')
   await seen('BASELINE', 10000).catch(() => seen('Baseline', 5000))
 })
+await check('F42', 'Evidence Vault: missing, corrupted and verified files are told apart', async () => {
+  const { createHash } = await import('node:crypto')
+  const sha = (t) => createHash('sha256').update(t).digest('hex')
+  await nav('Evidence Vault')
+  await page.getByRole('tab', { name: 'Files' }).click()
+  const manifest = JSON.stringify({ title: 'files', files: [{ path: 'a.txt', sha256: sha('AAA') }, { path: 'b.txt', sha256: sha('BBB') }, { path: 'c.txt', sha256: sha('CCC') }] })
+  await page.locator('textarea').first().fill(manifest)
+  await page.getByLabel('Choose the files to check').setInputFiles([
+    { name: 'a.txt', mimeType: 'text/plain', buffer: Buffer.from('AAA') },
+    { name: 'b.txt', mimeType: 'text/plain', buffer: Buffer.from('BBB-changed') },
+    { name: 'extra.md', mimeType: 'text/plain', buffer: Buffer.from('x') },
+  ])
+  await btn('Check files').click()
+  await seen('PROBLEMS FOUND')
+  const text = await page.locator('table.tbl').last().innerText()
+  ok(/a\.txt\s+VERIFIED/i.test(text), 'a.txt should be verified: ' + text)
+  ok(/b\.txt\s+CORRUPTED/i.test(text), 'b.txt should be corrupted')
+  ok(/c\.txt\s+MISSING/i.test(text), 'c.txt should be missing')
+  ok(/extra\.md\s+UNEXPECTED/i.test(text), 'extra.md should be unexpected')
+  await page.getByLabel('Choose the files to check').setInputFiles([
+    { name: 'a.txt', mimeType: 'text/plain', buffer: Buffer.from('AAA') },
+    { name: 'b.txt', mimeType: 'text/plain', buffer: Buffer.from('BBB') },
+    { name: 'c.txt', mimeType: 'text/plain', buffer: Buffer.from('CCC') },
+  ])
+  await btn('Check files').click()
+  await seen('ALL LISTED FILES VERIFIED')
+})
+await check('F43', 'Evidence Vault: verification report and share-safe report download with the right content', async () => {
+  await nav('Evidence Vault')
+  await page.getByRole('tab', { name: 'Reports to share' }).click()
+  const full = JSON.parse(await download(() => page.getByRole('button', { name: 'JSON', exact: true }).nth(1).click()))
+  ok(full.schema === 'arcpilot.verification-report/1' && Array.isArray(full.checks) && full.integrity && 'matches' in full.integrity, 'verification report shape')
+  ok(full.files && full.files.counts, 'the file check that was just run should be included in the report')
+  const md = await download(() => page.getByRole('button', { name: 'Markdown' }).last().click())
+  ok(/What was removed from this copy/.test(md) && /shareable/i.test(md), 'share report markdown')
+  ok(!/0x[0-9a-fA-F]{40}\b/.test(md), 'the share-safe report must not contain an address by default')
+})
 await check('F39', 'Studio: Coverage, Compare and Registry tabs render for the active evaluator', async () => {
   await nav('Evaluator Studio')
   for (const [tab, marker] of [['Coverage', 'Rule types used'], ['Compare', 'Evaluator A'], ['Registry', 'What the registry is for']]) {

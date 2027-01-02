@@ -18,7 +18,7 @@ Status: read-only testnet tool. Release-readiness review done on 2026-12-25. A l
 
 ### The interface
 
-A dark-first command center (with a light theme): a sidebar in three sections, Workspace (Overview, Evaluator Studio, Scenario Lab, Contract Inspector), Verification (Conformance Center, Evidence Vault, Regression History) and Resources (Documentation, Settings). A top bar shows the workspace, a live Arc Testnet indicator, the read-only status and a search box. Press Ctrl/Cmd + K anywhere to jump to a page, an evaluator, a scenario, an evidence bundle, a run or a guide. The sidebar collapses to icons, and on phones it is a drawer. Destructive actions ask for confirmation. Page names and what changed are listed in `docs/INTERFACE-NOTES.md`.
+A dark-first command center (with a light theme): a sidebar in four sections, Workspace (Overview, Evaluator Studio, Scenario Lab, Contract Inspector), Verification (Conformance Center, Evidence Vault, Regression History), Deployment (Contract Deployment Lab, Deployment History) and Resources (Documentation, Settings). A top bar shows the workspace, a live Arc Testnet indicator, the read-only status and a search box. Press Ctrl/Cmd + K anywhere to jump to a page, an evaluator, a scenario, an evidence bundle, a run or a guide. The sidebar collapses to icons, and on phones it is a drawer. Destructive actions ask for confirmation. Page names and what changed are listed in `docs/INTERFACE-NOTES.md`.
 
 ERC-8183 is a draft standard and implementations differ. The Arc Testnet reference deployment differs from the draft in several places; they are listed in `docs/qa/CONFORMANCE-REPORT.md` and in the app's Docs.
 
@@ -72,7 +72,7 @@ Results from the last run are in `docs/qa/`.
 
 ## Evaluator registry and the Deployment Lab
 
-`contracts/ArcPilotEvaluatorRegistry.sol` is a small, immutable, permissionless contract that records evaluator version hashes onchain. It is **built and tested but not deployed**: the **Contract Deployment Lab** deploys it to Arc Testnet from *your* wallet (never automatically, never to mainnet; see `docs/DEPLOYMENT-LAB.md`), **Deployment History** keeps the records, and the **Registry** tab in Evaluator Studio registers and checks versions. Design: `contracts/ArcPilotEvaluatorRegistry-design.md`; results: `docs/qa/REGISTRY-REPORT.md`. Commands: `forge test`, `bun run build:registry-artifact`, `bun run qa:registry` (local fork), `bun run qa:deploy` (wallet flows against a scripted wallet on a local fork).
+`contracts/ArcPilotEvaluatorRegistry.sol` is a small, immutable, permissionless contract that records evaluator version hashes onchain. A **test deployment made by a throwaway wallet** exists on Arc Testnet at `0x412b09179cadc78094e365596f365856d7e8b827` (see `docs/qa/REGISTRY-LIVE-REPORT.md`); you can track it in Deployment History or deploy your own copy. The **Contract Deployment Lab** deploys from *your* wallet (never automatically, never to mainnet; see `docs/DEPLOYMENT-LAB.md`), **Deployment History** keeps the records, and the **Registry** tab in Evaluator Studio registers and checks versions. Design: `contracts/ArcPilotEvaluatorRegistry-design.md`; results: `docs/qa/REGISTRY-REPORT.md`. Commands: `forge test`, `bun run build:registry-artifact`, `bun run qa:registry` (local fork), `bun run qa:deploy` (wallet flows on a local fork), `bun run qa:deploy-live` (needs a funded throwaway key; sends real testnet transactions).
 
 Also new in Evaluator Studio: **Coverage** (which rule types the scenarios test both ways), **Compare** (run every scenario on two evaluators), and a **Failure debugger** in the Scenario Lab. The Overview has **Load demo workspace** (labelled sample data).
 
@@ -99,3 +99,7 @@ See `CONTRIBUTING.md` and `SECURITY.md`. ArcPilot has not been independently aud
 - A hash proves byte integrity only. Signing is optional, and a signature proves control of one key, not who owns it. Unsigned bundles can be forged consistently.
 - ArcPilot never signs or sends transactions.
 - `scripts/compass-deploy*.ts` belong to the Arc Studio template and only run inside Arc Studio.
+
+## Evidence Vault: files and reports
+
+The **Files** tab checks the files of a file-submission deliverable against the manifest inside it: each entry becomes verified, corrupted (same name, different bytes), missing or ambiguous, and extra files are reported. Everything is hashed in the browser; nothing is uploaded. The **Reports to share** tab downloads a full verification report (JSON or Markdown, including the file check and the onchain comparison if you ran them) and a share-safe copy that replaces addresses, drops expected and actual values and explanations, and lists what it removed. A redacted copy cannot be re-verified on its own.

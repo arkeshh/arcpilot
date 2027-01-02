@@ -2,7 +2,7 @@
 
 ## 1. Metadata
 
-- **Status:** Approved in principle (2026-12-29) with four refinements, all folded in below (sections 29 to 32). Not deployed.
+- **Status:** Approved in principle (2026-12-29) with four refinements, all folded in below (sections 29 to 32). Implemented and tested. A test deployment by a throwaway wallet exists on Arc Testnet at `0x412b09179cadc78094e365596f365856d7e8b827` (2027-01-02).
 - **Author:** ArcPilot (an independent community project, not affiliated with Arc or Circle).
 - **Target chain:** Arc Testnet (chain ID 5042002) only. Never mainnet.
 - **Language / toolchain:** Solidity 0.8.28, Foundry (matches `foundry.toml`: `evm_version = "cancun"`, optimizer 200 runs).

@@ -1,0 +1,164 @@
+{
+  "generatedAt": "2027-01-02T11:58:46.895Z",
+  "network": "Arc Testnet (5042002), live",
+  "note": "Throwaway wallet, scripted stand-in for wallet software, real testnet transactions. The key is not stored in the repo.",
+  "throwawayWallet": "0x9c4E2759A17c713A0C0d9C2f0561454Eb890BB3d",
+  "deployedRegistry": "0x412b09179cadc78094e365596f365856d7e8b827",
+  "transactions": [
+    {
+      "hash": "0x7823ae161db9e6613082019dc9d450a7ac2c655fc9a52d85541da42821860a96",
+      "to": null,
+      "at": "2027-01-02T11:58:21.521Z",
+      "explorer": "https://explorer.testnet.arc.io/tx/0x7823ae161db9e6613082019dc9d450a7ac2c655fc9a52d85541da42821860a96"
+    },
+    {
+      "hash": "0x92fd99852ecfb9ee05f3b357a7df1d01511208a00c938d8fa9e389f129c37581",
+      "to": "0x412b09179cadc78094e365596f365856d7e8b827",
+      "at": "2027-01-02T11:58:40.999Z",
+      "explorer": "https://explorer.testnet.arc.io/tx/0x92fd99852ecfb9ee05f3b357a7df1d01511208a00c938d8fa9e389f129c37581"
+    },
+    {
+      "hash": "0x9e9bbf16b446bbb32fcbdfb717ad5827e238477edec673c7bbaa2a22bd4030e1",
+      "to": "0x412b09179cadc78094e365596f365856d7e8b827",
+      "at": "2027-01-02T11:58:44.074Z",
+      "explorer": "https://explorer.testnet.arc.io/tx/0x9e9bbf16b446bbb32fcbdfb717ad5827e238477edec673c7bbaa2a22bd4030e1"
+    }
+  ],
+  "passed": 19,
+  "total": 19,
+  "results": [
+    {
+      "id": "D02",
+      "title": "Sidebar: a Deployment section with the Lab and History",
+      "status": "PASS",
+      "note": "",
+      "ms": 5
+    },
+    {
+      "id": "D03",
+      "title": "Lab: shows the network, the artifact validation and a disabled deploy button before a wallet is connected",
+      "status": "PASS",
+      "note": "",
+      "ms": 20
+    },
+    {
+      "id": "D04",
+      "title": "Lab: connect the (scripted) wallet through the wallet modal",
+      "status": "PASS",
+      "note": "",
+      "ms": 1209
+    },
+    {
+      "id": "D05",
+      "title": "Lab: pre-flight reads the RPC chain ID, estimates gas for this bytecode and checks the balance",
+      "status": "PASS",
+      "note": "",
+      "ms": 130
+    },
+    {
+      "id": "D06",
+      "title": "Lab: cancelling the confirmation sends nothing",
+      "status": "PASS",
+      "note": "",
+      "ms": 85
+    },
+    {
+      "id": "D07",
+      "title": "Lab: rejecting in the wallet is reported as \"declined\" and records nothing",
+      "status": "PASS",
+      "note": "",
+      "ms": 195
+    },
+    {
+      "id": "D08",
+      "title": "Lab: approving sends exactly one transaction, and success is shown only after a confirmed receipt",
+      "status": "PASS",
+      "note": "",
+      "ms": 3079
+    },
+    {
+      "id": "D09",
+      "title": "Lab: the verification lists an exact code match and a creation-transaction match",
+      "status": "PASS",
+      "note": "",
+      "ms": 8
+    },
+    {
+      "id": "D10",
+      "title": "History: the deployment is recorded as confirmed, with an exact code match and explorer links",
+      "status": "PASS",
+      "note": "",
+      "ms": 100
+    },
+    {
+      "id": "D11",
+      "title": "History: \"Verify now\" re-checks the live code",
+      "status": "PASS",
+      "note": "",
+      "ms": 330
+    },
+    {
+      "id": "D12",
+      "title": "History: tracking a registry address accepts only code that matches, and refuses an ordinary address",
+      "status": "PASS",
+      "note": "",
+      "ms": 15550
+    },
+    {
+      "id": "D13",
+      "title": "Studio: the new Coverage tab runs every scenario and lists the rule types",
+      "status": "PASS",
+      "note": "",
+      "ms": 61
+    },
+    {
+      "id": "D14",
+      "title": "Studio: the Compare tab diffs two evaluators and runs all scenarios on both",
+      "status": "PASS",
+      "note": "",
+      "ms": 91
+    },
+    {
+      "id": "D15",
+      "title": "Registry tab: the canonical hash is shown, and an unregistered config reads \"Not registered\"",
+      "status": "PASS",
+      "note": "",
+      "ms": 272
+    },
+    {
+      "id": "D16",
+      "title": "Registry tab: publishing asks for confirmation, sends one transaction, and the registry then reads current",
+      "status": "PASS",
+      "note": "",
+      "ms": 3071
+    },
+    {
+      "id": "D17",
+      "title": "Registry tab: registering the same hash again is blocked before anything is sent",
+      "status": "PASS",
+      "note": "",
+      "ms": 4
+    },
+    {
+      "id": "D18",
+      "title": "Registry tab: deprecating asks for confirmation and the registry then reads \"deprecated\"",
+      "status": "PASS",
+      "note": "",
+      "ms": 3043
+    },
+    {
+      "id": "D19",
+      "title": "History: both registry transactions are listed with explorer links",
+      "status": "PASS",
+      "note": "",
+      "ms": 51
+    },
+    {
+      "id": "D20",
+      "title": "No uncaught page errors",
+      "status": "PASS",
+      "note": "",
+      "ms": 0
+    }
+  ]
+}

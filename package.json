@@ -23,7 +23,8 @@
     "mcp": "bun run ./mcp/arcpilot-mcp.ts",
     "qa:registry": "bun run scripts/qa/registry-fork.ts",
     "build:registry-artifact": "forge build && bun run scripts/build-registry-artifact.ts",
-    "qa:deploy": "node scripts/qa/e2e-deploy.mjs"
+    "qa:deploy": "node scripts/qa/e2e-deploy.mjs",
+    "qa:deploy-live": "node scripts/qa/e2e-deploy-live.mjs"
   },
   "dependencies": {
     "@circle-fin/adapter-viem-v2": "^1.19.2",

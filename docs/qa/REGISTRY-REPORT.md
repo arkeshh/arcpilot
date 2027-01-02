@@ -1,6 +1,6 @@
 # ArcPilotEvaluatorRegistry: implementation and test report
 
-Status: **implemented and tested locally. Not deployed.** No transaction has been sent to Arc Testnet, no wallet has been asked to sign, and no contract address exists. The in-app Contract Deployment Lab that your wallet would use to deploy it has not been built yet.
+Status: **implemented and tested locally; a test deployment by a throwaway wallet exists on Arc Testnet at `0x412b09179cadc78094e365596f365856d7e8b827`** (see `docs/qa/REGISTRY-LIVE-REPORT.md`; it was made through the app's Lab with a scripted stand-in wallet, not with real wallet software). The history below describes the state before that run: at the time of the local tests, no transaction had been sent to Arc Testnet.
 
 Source: `contracts/ArcPilotEvaluatorRegistry.sol` (Solidity 0.8.28, cancun, optimizer 200 runs, no imports). Design: `contracts/ArcPilotEvaluatorRegistry-design.md`.
 

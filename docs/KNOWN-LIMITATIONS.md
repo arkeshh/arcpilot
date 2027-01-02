@@ -24,7 +24,7 @@ ArcPilot is a developer test bench for a **draft** standard. Read this before re
 
 ## Registry, Deployment Lab and wallet flows
 
-- The registry contract has **not been deployed** to Arc Testnet. The wallet flows (deploy, register, deprecate) were tested only with a **scripted stand-in wallet against a local fork**, never with a real wallet extension and never on the live network. Your first live deployment is the first real test of that path.
+- A **test deployment** of the registry exists on Arc Testnet (`0x412b09179cadc78094e365596f365856d7e8b827`), made by a throwaway wallet through the app with a **scripted stand-in wallet** that signs in Node (`docs/qa/REGISTRY-LIVE-REPORT.md`). No **real wallet extension** (MetaMask or similar) has been tested, so your first deployment from one is the first real test of that path. The wallet flows were also tested on a local fork.
 - The Lab's code check means the deployed executable code equals this app's build. It is not source verification on the explorer, which is a separate manual step whose exact command was not tested for Arc's explorer. The explorer record lookup has only been tested with fake responses.
 - A registration proves that an address registered a hash at a time. It does not prove authorship or quality, and the registry is permissionless, so anyone can register any hash under their own address.
 - The registry is immutable: a registration cannot be edited or deleted (only deprecated, once), and a mistaken registration stays visible forever.

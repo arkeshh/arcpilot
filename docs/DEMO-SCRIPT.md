@@ -35,6 +35,6 @@ Everything below runs in the app as it is. Nothing is mocked: the Lab and Confor
 
 ## Optional: the registry and Deployment Lab (2 minutes, only if you have tried it yourself)
 
-The registry contract is built and tested but **not deployed**, and the wallet flows were tested only with a scripted wallet on a local fork. If you show it, open **Contract Deployment Lab**, point at the artifact validation and the note "Testnet only, never automatic", and say plainly that nothing has been deployed yet. Do not claim a deployment that has not happened. If you have deployed it from your own wallet beforehand, show **Deployment History** (confirmed, exact code match) and the **Registry** tab (register, then "Registered and current").
+The registry contract is built and tested, and a **test deployment by a throwaway wallet** exists on Arc Testnet (`0x412b09179cadc78094e365596f365856d7e8b827`, see `docs/qa/REGISTRY-LIVE-REPORT.md`). The wallet flows were tested with a **scripted stand-in wallet** (on a local fork and live), never with real wallet software. Say so plainly. If you have deployed your own copy from a real wallet beforehand, show **Deployment History** instead
 
 New quick things to show: **Load demo workspace** on the Overview (labelled sample data), the **Failure debugger** under a failing scenario in the Scenario Lab, and the **Coverage** and **Compare** tabs in Evaluator Studio.

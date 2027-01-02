@@ -139,3 +139,9 @@ New: 33 adversarial scenarios (`src/engine/adversarial.ts`), a plain-English rul
 Added: Contract Deployment Lab, Deployment History, Registry/Coverage/Compare tabs, Failure debugger, Load demo workspace. Unit and view tests: see `bun run test` (17 files). Main browser suite: 111 of 111 pass (now including the two deployment pages in every viewport and theme, the demo workspace, the three new Studio tabs and the Failure debugger). Wallet-flow browser suite (`bun run qa:deploy`): 20 of 20 pass against a scripted wallet and a local fork.
 
 Defects the browser run found and that were fixed: the Registry tab selected a freshly filtered array from the store on every render (React error 185, an endless update loop; it now selects the stored array and filters in a memo). A stale preview server briefly served the old bundle and reproduced the bug after the fix; the run is only trustworthy after restarting the server.
+
+## Update 2026-01-02 (later): Evidence Vault files and reports, live wallet-flow run
+
+- Evidence Vault: **Files** tab (missing, corrupted, ambiguous, unexpected file detection against a manifest), **Reports to share** tab (full verification report in JSON and Markdown; share-safe copy with addresses, values and explanations removed, listing its redactions). 12 new unit tests (`src/engine/__tests__/evidence-files-reports.test.ts`); unit and view tests now 200 in 18 files.
+- Main browser suite: **113 of 113** pass, including a file check with one verified, one corrupted, one missing and one extra file, and both report downloads. (A check I wrote first clicked the wrong JSON button and failed; I fixed the test, not the app.)
+- `bun run qa:deploy-live`: **19 of 19** pass on **live Arc Testnet** with a throwaway wallet and a scripted stand-in wallet (see `docs/qa/REGISTRY-LIVE-REPORT.md`). The three transactions were then checked independently with `cast`. This is not a test of any real wallet software.

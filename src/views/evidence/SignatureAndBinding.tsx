@@ -1,8 +1,8 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { FileSignature, Link2 } from 'lucide-react'
 import { toast } from 'sonner'
 import { useAccount, useSignMessage } from 'wagmi'
-import { attachSignature, bindEvidenceToJob, evidenceSigningMessage, type BindingStatus, type VerificationReport } from '@/engine/evidence'
+import { attachSignature, bindEvidenceToJob, evidenceSigningMessage, type BindingCheck, type BindingStatus, type VerificationReport } from '@/engine/evidence'
 import type { EvidenceBundle } from '@/engine/types'
 import { useNav } from '@/nav'
 import { actions, getState } from '@/store/store'
@@ -14,7 +14,7 @@ const TONE: Record<BindingStatus, string> = { pass: 'badge badge-pass', warn: 'b
 const LABEL: Record<BindingStatus, string> = { pass: 'MATCH', warn: 'UNCONFIRMED', fail: 'MISMATCH' }
 
 /** Sign a bundle with the connected wallet, and compare it with the job currently loaded in the Job Inspector. */
-export default function SignatureAndBinding({ id, bundle, ver }: { id: string; bundle: EvidenceBundle; ver: VerificationReport | null }) {
+export default function SignatureAndBinding({ id, bundle, ver, onChecks }: { id: string; bundle: EvidenceBundle; ver: VerificationReport | null; onChecks?: (c: BindingCheck[] | null) => void }) {
   const nav = useNav()
   const session = useSession()
   const { address, isConnected } = useAccount()
@@ -47,6 +47,8 @@ export default function SignatureAndBinding({ id, bundle, ver }: { id: string; b
         }
       : null
   const checks = facts ? bindEvidenceToJob(bundle, facts, sig) : []
+  const checksKey = checks.map((c) => `${c.label}|${c.status}|${c.detail}`).join('\n')
+  useEffect(() => { onChecks?.(checksKey ? checks : null) }, [checksKey]) // eslint-disable-line react-hooks/exhaustive-deps
   // One click: read the job the bundle itself names, so nobody has to copy a contract address and job ID by hand.
   const bundleChain = bundle.chainId && getChain(bundle.chainId) ? bundle.chainId : undefined
   const canFetch = !!(bundleChain && bundle.contractAddress && /^\d+$/.test(bundle.jobId))
